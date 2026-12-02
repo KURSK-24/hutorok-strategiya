@@ -4,266 +4,464 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Калькулятор заказов · Кафе «Хуторок»</title>
+<title>Калькулятор-меню · Кафе «Хуторок»</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
 <style>
 :root{
-  --bg:#faf5ed; --paper:#fffdf9; --ink:#241914; --muted:#6d5b51; --line:#eadcc9;
-  --terra:#dc581b; --terra-soft:#fce7db; --burgundy:#5e1f18;
-  --gold:#df9f3b; --gold-soft:#fbf0d9; --olive:#435b2b; --olive-soft:#e9efe3;
-  --display:"Cormorant Garamond",Georgia,serif;
-  --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bg:#f7f8fa;
+  --card:#ffffff;
+  --soft:#fff4ec;
+  --ink:#18181b;
+  --muted:#646873;
+  --line:#e5e7eb;
+  --accent:#ea580c;
+  --accent-dark:#c2410c;
+  --green:#16a34a;
+  --green-soft:#dcfce7;
+  --amber:#f59e0b;
+  --amber-soft:#fef3c7;
+  --font:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.5}
-.wrap{max-width:560px;margin:0 auto;padding:18px 16px 48px;display:flex;flex-direction:column;gap:16px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.top-l{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
-.top-l img{height:44px;width:44px;object-fit:contain;border-radius:10px;background:#fff;padding:3px;border:1px solid var(--line)}
-.top-l span{font-weight:700;font-size:14px;color:var(--burgundy)}
-.proto{font-size:11.5px;font-weight:700;background:var(--burgundy);color:var(--gold);border-radius:999px;padding:4px 10px;letter-spacing:.04em}
-.back{font-size:13px;color:var(--terra);font-weight:600;text-decoration:none}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14.5px;line-height:1.45}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 16px 56px;display:flex;flex-direction:column;gap:18px}
 
-.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
-.tabs button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px 8px;background:transparent;color:var(--muted);cursor:pointer}
-.tabs button[aria-selected="true"]{background:var(--terra);color:#fff}
+/* Header */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.brand img{height:46px;width:46px;object-fit:contain;border-radius:12px;background:#fff;border:1px solid var(--line);padding:3px}
+.brand b{font-size:16px;display:block}
+.brand small{color:var(--muted);font-size:12.5px;font-weight:500}
+.top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.back{text-decoration:none;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:13px}
+.badge{background:var(--amber-soft);color:#92400e;border:1px solid #fcd34d;font-weight:700;font-size:12px;padding:7px 12px;border-radius:999px}
 
-.hero{background:linear-gradient(135deg,var(--burgundy) 0%,#451510 100%);color:#fff8ef;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:8px}
-.hero .pill{align-self:flex-start;background:var(--gold);color:var(--burgundy);font-weight:700;font-size:12px;border-radius:999px;padding:4px 10px}
-.hero h1{margin:0;font-family:var(--display);font-size:clamp(26px,6.5vw,34px);line-height:1.1}
-.hero p{margin:0;font-size:14.5px;color:#f5e6d4}
+/* Banner & Tabs */
+.hero{background:#ffffff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.hero h1{margin:0 0 6px;font-size:clamp(22px,3.2vw,28px);font-weight:800;letter-spacing:-.02em}
+.hero p{margin:0;color:var(--muted);max-width:62ch;font-size:14px}
+.tabs{display:inline-grid;grid-template-columns:1fr 1fr;background:#eef0f4;border-radius:14px;padding:4px;gap:4px}
+.tabs button{font:inherit;font-weight:700;font-size:13.5px;border:0;border-radius:10px;padding:10px 16px;background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(234,88,12,.25)}
 
-.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:16px}
-.q{display:flex;flex-direction:column;gap:8px}
-.q .lb{font-weight:700;font-size:14.5px;color:var(--burgundy)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:inherit;font-size:13.5px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;cursor:pointer;color:var(--ink)}
-.chip[aria-pressed="true"]{background:var(--terra);border-color:var(--terra);color:#fff;font-weight:600}
-.range{display:grid;grid-template-columns:1fr 84px;gap:12px;align-items:center}
-input[type=range]{width:100%;accent-color:var(--terra)}
-input[type=number]{font:inherit;font-weight:700;width:100%;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;text-align:center;color:var(--ink);background:#fff}
+/* Layout: menu left + receipt right */
+.layout{display:grid;grid-template-columns:1.35fr .9fr;gap:18px;align-items:start}
+@media (max-width:860px){.layout{grid-template-columns:1fr}}
 
-.res{background:var(--burgundy);color:#fff8ef;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px}
-.res .lbl{font-size:13px;color:#f5e6d4}
-.res .big{font-family:var(--display);font-size:clamp(34px,9vw,44px);font-weight:700;color:var(--gold);line-height:1}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tile{background:rgba(255,255,255,.1);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:3px}
-.tile b{font-size:18px;color:#fff}
-.tile span{font-size:12px;color:#f5e6d4}
-.tip{background:var(--gold-soft);color:var(--ink);border-radius:14px;padding:12px 14px;font-size:13.5px}
-.tip b{color:var(--burgundy)}
-.cta{font:inherit;font-weight:700;font-size:15.5px;border:0;border-radius:999px;padding:14px 18px;background:var(--gold);color:var(--burgundy);cursor:pointer;text-align:center}
-.toast{font-size:13px;background:#fff;color:var(--ink);border-radius:12px;padding:10px 12px;display:none}
-.note{font-size:12px;color:var(--muted)}
+.col-l{display:flex;flex-direction:column;gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.box-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.box-hd h2{margin:0;font-size:16px;font-weight:800}
+.box-hd span{font-size:12px;color:var(--muted);font-weight:600}
+
+/* Guest selector */
+.guest-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.guest-row input[type=range]{flex:1;min-width:160px;accent-color:var(--accent);cursor:pointer}
+.guest-num{width:80px;font:inherit;font-weight:800;font-size:18px;text-align:center;border:2px solid var(--accent);border-radius:12px;padding:6px;background:#fff;color:var(--ink)}
+.quick-n{display:flex;gap:6px;flex-wrap:wrap}
+.qn{font:inherit;font-size:12.5px;font-weight:700;border:1px solid var(--line);background:#f9fafb;border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--ink)}
+.qn.on{background:var(--soft);border-color:var(--accent);color:var(--accent-dark)}
+
+/* Menu option cards */
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:540px){.opts{grid-template-columns:1fr}}
+.opt{
+  text-align:left;font:inherit;border:1.5px solid var(--line);background:#fff;border-radius:14px;
+  padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:5px;transition:.12s border-color,.12s background
+}
+.opt:hover{border-color:#fdba74}
+.opt.on{border-color:var(--accent);background:var(--soft)}
+.opt .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.opt b{font-size:13.5px;line-height:1.3}
+.opt .pr{font-weight:800;color:var(--accent-dark);white-space:nowrap;font-size:13.5px}
+.opt small{font-size:12px;color:var(--muted);line-height:1.35}
+
+/* Extras switches */
+.extra-list{display:flex;flex-direction:column;gap:8px}
+.ex{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;cursor:pointer;background:#fff;text-align:left;font:inherit
+}
+.ex.on{border-color:var(--accent);background:var(--soft)}
+.ex.good.on{border-color:var(--green);background:var(--green-soft)}
+.ex-t b{display:block;font-size:13.5px}
+.ex-t small{display:block;font-size:12px;color:var(--muted)}
+.ex-v{font-weight:800;font-size:13px;white-space:nowrap;color:var(--ink)}
+.ex.good.on .ex-v{color:var(--green)}
+
+/* Counter items (Tab 2) */
+.menu-rows{display:flex;flex-direction:column;gap:10px}
+.mrow{
+  display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;
+  border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff
+}
+.mrow b{display:block;font-size:14px}
+.mrow small{color:var(--muted);font-size:12px}
+.mrow .mpr{color:var(--accent-dark);font-weight:700;font-size:13px;margin-top:2px;display:inline-block}
+.cnt{display:flex;align-items:center;gap:8px}
+.cnt button{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:#f9fafb;font:inherit;font-weight:800;font-size:16px;cursor:pointer;color:var(--ink)}
+.cnt button:hover{border-color:var(--accent);color:var(--accent)}
+.cnt span{min-width:22px;text-align:center;font-weight:800;font-size:15px}
+
+/* Receipt / Smeta (Right column) */
+.receipt{
+  position:sticky;top:16px;background:var(--ink);color:#ffffff;border-radius:22px;padding:22px;
+  display:flex;flex-direction:column;gap:14px;box-shadow:0 16px 36px -18px rgba(24,24,27,.45)
+}
+.rc-tag{align-self:flex-start;background:rgba(255,255,255,.12);color:#fde68a;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.04em}
+.rc-title{font-size:18px;font-weight:800;margin:0}
+.rc-lines{display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14);padding:12px 0;font-size:13.5px}
+.rc-line{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.rc-line span{color:#d4d4d8}
+.rc-line b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.rc-line.disc span,.rc-line.disc b{color:#4ade80}
+.rc-total{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.rc-total .lbl{font-size:12.5px;color:#d4d4d8}
+.rc-total .big{font-size:32px;font-weight:800;color:#fb923c;line-height:1;font-variant-numeric:tabular-nums}
+.per-guest{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;font-size:13px}
+.per-guest b{color:#ffffff}
+.cta{
+  font:inherit;font-weight:800;font-size:14.5px;border:0;border-radius:14px;padding:14px 16px;
+  background:var(--accent);color:#fff;cursor:pointer;text-align:center
+}
+.cta:hover{background:var(--accent-dark)}
+.toast{display:none;background:#fff;color:var(--ink);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.4}
+.foot-note{font-size:12px;color:#a1a1aa;margin:0}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top">
-    <a class="top-l" href="../">
-      <img src="../assets/avatar.jpg" alt="Хуторок">
-      <span>Кафе «Хуторок»<br><small style="font-weight:400;color:var(--muted)">р.п. Винзили · 25 мин от Тюмени</small></span>
-    </a>
-    <span class="proto">ПРОТОТИП ВОРОНКИ</span>
-  </div>
-  <a class="back" href="../">← Вернуться к стратегии</a>
 
-  <div class="tabs" role="tablist">
-    <button id="tab-banquet" role="tab" aria-selected="true" onclick="switchTab('banquet')">Банкет / Фуршет</button>
-    <button id="tab-home" role="tab" aria-selected="false" onclick="switchTab('home')">Пироги и наборы</button>
-  </div>
-
-  <!-- ВКЛАДКА 1: БАНКЕТ -->
-  <div id="view-banquet" style="display:flex;flex-direction:column;gap:16px">
-    <div class="hero">
-      <span class="pill">без звонка и ожидания ответа</span>
-      <h1>Рассчитайте банкет или фуршет за 40 секунд</h1>
-      <p>Выберите формат и число гостей - увидите ориентир бюджета, формат стола и сможете сразу забронировать дату</p>
-    </div>
-
-    <div class="card">
-      <div class="q">
-        <span class="lb">1. Какой повод?</span>
-        <div class="chips" id="b-type">
-          <button class="chip" aria-pressed="true" data-v="banket">Юбилей / праздник в зале</button>
-          <button class="chip" aria-pressed="false" data-v="catering">Выездной фуршет (Тюмень / тракт)</button>
-          <button class="chip" aria-pressed="false" data-v="pominal">Поминальный обед</button>
-          <button class="chip" aria-pressed="false" data-v="ny">Корпоратив / встреча</button>
-        </div>
-      </div>
-
-      <div class="q">
-        <span class="lb">2. Сколько гостей? (зал до 60 мест)</span>
-        <div class="range">
-          <input type="range" id="b-guests" min="10" max="60" value="25" oninput="syncGuests(this.value)">
-          <input type="number" id="b-guests-num" min="10" max="60" value="25" oninput="syncGuests(this.value)">
-        </div>
-      </div>
-
-      <div class="q">
-        <span class="lb">3. Уровень стола на гостя</span>
-        <div class="chips" id="b-tier">
-          <button class="chip" aria-pressed="true" data-v="1000">От 1 000 ₽ · домашний</button>
-          <button class="chip" aria-pressed="false" data-v="1600">От 1 600 ₽ · праздничный</button>
-          <button class="chip" aria-pressed="false" data-v="2200">От 2 200 ₽ · расширенный + мангал</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="res">
+  <div class="topbar">
+    <a class="brand" href="../">
+      <img src="../assets/avatar.jpg" alt="Кафе Хуторок">
       <div>
-        <div class="lbl">Ориентир бюджета на ваше мероприятие</div>
-        <div class="big" id="b-sum">25 000 ₽</div>
+        <b>Кафе «Хуторок» · Конструктор заказа</b>
+        <small>р.п. Винзили · 25 минут от Тюмени</small>
       </div>
-      <div class="grid2">
-        <div class="tile"><b id="b-place">Зал в Винзилях</b><span>формат площадки</span></div>
-        <div class="tile"><b id="b-lead">За 2+ суток</b><span>срок бронирования</span></div>
-      </div>
-      <div class="tip" id="b-tip"><b>Как это работает в воронке:</b> после нажатия кнопки заявка с датой и числом гостей уходит в бот и к администратору, а гость сразу получает PDF с примером банкетного меню</div>
-      <button class="cta" onclick="showToast('b-toast')">Проверить свободную дату в боте →</button>
-      <div class="toast" id="b-toast">Прототип: в рабочей версии здесь открывается Telegram/VK-бот с готовым расчётом на <span id="b-toast-n">25</span> гостей и выбором даты без звонка</div>
+    </a>
+    <div class="top-right">
+      <span class="badge">Образец меню · цены условные</span>
+      <a class="back" href="../">← Назад к стратегии</a>
     </div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <h1>Соберите меню и сразу посмотрите смету</h1>
+      <p>Гость сам выбирает блюда и условия без звонков администратору, сразу видит стоимость с учётом скидки за скорость и дополнительных сборов - и отправляет готовый расчёт в бот</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button id="t-banquet" role="tab" aria-selected="true" onclick="setTab('banquet')">Банкетное меню</button>
+      <button id="t-order" role="tab" aria-selected="false" onclick="setTab('order')">Пироги и полуфабрикаты</button>
+    </div>
+  </div>
+
+  <!-- ВКЛАДКА 1: БАНКЕТНОЕ МЕНЮ -->
+  <div id="v-banquet" class="layout">
+    <div class="col-l">
+
+      <div class="box">
+        <div class="box-hd"><h2>1. Сколько будет гостей?</h2><span>зал до 60 мест</span></div>
+        <div class="guest-row">
+          <input type="range" id="g-range" min="10" max="60" value="25" oninput="setGuests(this.value)">
+          <input type="number" class="guest-num" id="g-num" min="10" max="60" value="25" oninput="setGuests(this.value)">
+        </div>
+        <div class="quick-n">
+          <button class="qn" onclick="setGuests(15)">15 гостей</button>
+          <button class="qn on" onclick="setGuests(25)">25 гостей</button>
+          <button class="qn" onclick="setGuests(40)">40 гостей</button>
+          <button class="qn" onclick="setGuests(60)">60 (весь зал)</button>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-hd"><h2>2. Холодные закуски и нарезки</h2><span>на 1 гостя (пример)</span></div>
+        <div class="opts" data-group="zakuski">
+          <button class="opt on" data-price="450" data-name="Закуски «Домашняя классика»">
+            <div class="top"><b>Домашняя классика</b><span class="pr">450 ₽/чел</span></div>
+            <small>Мясная, сырная, овощная тарелки, соленья</small>
+          </button>
+          <button class="opt" data-price="750" data-name="Закуски «Праздничный стол»">
+            <div class="top"><b>Праздничный стол</b><span class="pr">750 ₽/чел</span></div>
+            <small>Рыбная нарезка, рулетики, язык, фермерские сыры</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-hd"><h2>3. Салаты на стол</h2><span>на 1 гостя (пример)</span></div>
+        <div class="opts" data-group="salat">
+          <button class="opt on" data-price="350" data-name="2 салата на выбор">
+            <div class="top"><b>2 салата на выбор</b><span class="pr">350 ₽/чел</span></div>
+            <small>Классические порционные или в общих салатниках</small>
+          </button>
+          <button class="opt" data-price="520" data-name="3 салата на выбор">
+            <div class="top"><b>3 салата на выбор</b><span class="pr">520 ₽/чел</span></div>
+            <small>Включая фирменные мясные и тёплые салаты</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-hd"><h2>4. Горячее блюдо с гарниром</h2><span>на 1 гостя (пример)</span></div>
+        <div class="opts" data-group="hot">
+          <button class="opt on" data-price="550" data-name="1 горячее (запечённое с гарниром)">
+            <div class="top"><b>1 горячее домашнее</b><span class="pr">550 ₽/чел</span></div>
+            <small>Свинина/курица в духовке, картофель, соус</small>
+          </button>
+          <button class="opt" data-price="890" data-name="2 горячих / мангал + гарнир">
+            <div class="top"><b>2 горячих или мангал</b><span class="pr">890 ₽/чел</span></div>
+            <small>Шашлык / медальоны + запечённая рыба с овощами</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-hd"><h2>5. Выпечка и напитки к столу</h2><span>на 1 гостя (пример)</span></div>
+        <div class="opts" data-group="bake">
+          <button class="opt on" data-price="200" data-name="Хлеб, морс и чай">
+            <div class="top"><b>Морс, чай, хлеб</b><span class="pr">200 ₽/чел</span></div>
+            <small>Домашний ягодный морс и чай к десерту</small>
+          </button>
+          <button class="opt" data-price="380" data-name="Морс, чай + фирменные пироги">
+            <div class="top"><b>+ Фирменные пироги</b><span class="pr">380 ₽/чел</span></div>
+            <small>Свежие пироги из печи с мясом, рыбой или ягодой</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-hd"><h2>6. Условия зала, сборы и скидка</h2><span>включается одним кликом</span></div>
+        <div class="extra-list">
+          <button class="ex on" id="ex-cork" onclick="toggleExtra('cork')">
+            <div class="ex-t"><b>Пробковый сбор (если алкоголь свой)</b><small>В реальном меню включим, только если у вас есть такой сбор</small></div>
+            <span class="ex-v">+150 ₽/чел</span>
+          </button>
+          <button class="ex on" id="ex-serv" onclick="toggleExtra('serv')">
+            <div class="ex-t"><b>Обслуживание и сервировка официантами</b><small>Подача блюд, уборка стола, посуда</small></div>
+            <span class="ex-v">+10% к меню</span>
+          </button>
+          <button class="ex good on" id="ex-fast" onclick="toggleExtra('fast')">
+            <div class="ex-t"><b>Скидка за скорость бронирования</b><small>При внесении предоплаты в течение 3 дней после расчёта</small></div>
+            <span class="ex-v">−10%</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- СМЕТА СПРАВА -->
+    <aside class="receipt">
+      <span class="rc-tag">ПРЕДВАРИТЕЛЬНАЯ СМЕТА</span>
+      <h3 class="rc-title">Банкет на <span id="r-guests">25</span> гостей</h3>
+      <div class="rc-lines" id="r-lines"></div>
+      <div class="rc-total">
+        <div>
+          <div class="lbl">Итого ориентир по меню</div>
+          <div class="big" id="r-total">0 ₽</div>
+        </div>
+      </div>
+      <div class="per-guest">
+        <span>Выходит на 1 гостя:</span>
+        <b id="r-per">0 ₽ / чел</b>
+      </div>
+      <button class="cta" onclick="showToast('t1')">Закрепить скидку и дату в боте →</button>
+      <div class="toast" id="t1">Демо воронки: гость нажимает кнопку, и вся эта смета с перечнем блюд и числом гостей сразу уходит в ваш Telegram/VK-бот и администратору Марине. Звонить и диктовать не нужно</div>
+      <p class="foot-note">* Цены указаны как наглядный пример. После встречи подставим точные блюда и прайс вашего банкетного меню</p>
+    </aside>
   </div>
 
   <!-- ВКЛАДКА 2: ПИРОГИ И ПОЛУФАБРИКАТЫ -->
-  <div id="view-home" style="display:none;flex-direction:column;gap:16px">
-    <div class="hero">
-      <span class="pill">домашняя выпечка и ручная лепка</span>
-      <h1>Соберите стол или запас полуфабрикатов</h1>
-      <p>На выходные, в офис, на дачу по Ялуторовскому тракту или в подарок к мужскому ужину</p>
-    </div>
-
-    <div class="card">
-      <div class="q">
-        <span class="lb">1. Что собираем?</span>
-        <div class="chips" id="h-pack">
-          <button class="chip" aria-pressed="true" data-v="pirogi">Большие домашние пироги</button>
-          <button class="chip" aria-pressed="false" data-v="lepk">Набор полуфабрикатов (пельмени, манты, вареники)</button>
-          <button class="chip" aria-pressed="false" data-v="uzhin">Набор «Мужской ужин» + горячее</button>
-          <button class="chip" aria-pressed="false" data-v="mix">Комбо: пироги + заморозка домой</button>
-        </div>
+  <div id="v-order" class="layout" style="display:none">
+    <div class="col-l">
+      <div class="box">
+        <div class="box-hd"><h2>Соберите корзину к столу или домой</h2><span>условные цены для примера</span></div>
+        <div class="menu-rows" id="cart-items"></div>
       </div>
-
-      <div class="q">
-        <span class="lb">2. На сколько человек?</span>
-        <div class="range">
-          <input type="range" id="h-ppl" min="2" max="30" value="8" oninput="syncPpl(this.value)">
-          <input type="number" id="h-ppl-num" min="2" max="30" value="8" oninput="syncPpl(this.value)">
-        </div>
-      </div>
-
-      <div class="q">
-        <span class="lb">3. Как забираете?</span>
-        <div class="chips" id="h-deliv">
-          <button class="chip" aria-pressed="true" data-v="self">Самовывоз (ул. Интернациональная, 1/1)</button>
-          <button class="chip" aria-pressed="false" data-v="del">Доставка (уточним по адресу)</button>
+      <div class="box">
+        <div class="box-hd"><h2>Доставка и бонус за быстрый заказ</h2><span>переключатели</span></div>
+        <div class="extra-list">
+          <button class="ex" id="ex-deliv" onclick="toggleOrderOpt('deliv')">
+            <div class="ex-t"><b>Доставка по Винзилям / тракту</b><small>Или самовывоз бесплатно с ул. Интернациональная, 1/1</small></div>
+            <span class="ex-v">+350 ₽</span>
+          </button>
+          <button class="ex good on" id="ex-botdisc" onclick="toggleOrderOpt('botdisc')">
+            <div class="ex-t"><b>Скидка за предзаказ в боте за 24+ часа</b><small>Мотивирует заказывать заранее, чтобы кухня планировала лепку</small></div>
+            <span class="ex-v">−5%</span>
+          </button>
         </div>
       </div>
     </div>
 
-    <div class="res">
-      <div>
-        <div class="lbl">Рекомендуемый объём набора</div>
-        <div class="big" id="h-rec">2 пирога · ~2,5 кг</div>
+    <aside class="receipt">
+      <span class="rc-tag">ВАШ ПРЕДЗАКАЗ</span>
+      <h3 class="rc-title">Домашняя кухня и пироги</h3>
+      <div class="rc-lines" id="o-lines"></div>
+      <div class="rc-total">
+        <div>
+          <div class="lbl">Итого к оплате</div>
+          <div class="big" id="o-total">0 ₽</div>
+        </div>
       </div>
-      <div class="grid2">
-        <div class="tile"><b id="h-time">Предзаказ за 1 сутки</b><span>чтобы пекли к вашему времени</span></div>
-        <div class="tile"><b id="h-mode">Самовывоз</b><span>по пути домой или на дачу</span></div>
+      <div class="per-guest">
+        <span>Срок готовности:</span>
+        <b>через 1 сутки к нужному часу</b>
       </div>
-      <div class="tip"><b>Зачем это кафе в воронке:</b> гость подписывается на еженедельное уведомление о свежей лепке по четвергам и заказывает к выходным в 2 клика вместо случайного захода</div>
-      <button class="cta" onclick="showToast('h-toast')">Оформить предзаказ в боте →</button>
-      <div class="toast" id="h-toast">Прототип: бот отправляет актуальный прайс по позициям и принимает заказ на нужное время к приезду гостя</div>
-    </div>
+      <button class="cta" onclick="showToast('t2')">Отправить предзаказ в бот →</button>
+      <div class="toast" id="t2">Демо воронки: заявка падает в бот с адресом/временем самовывоза, а клиент попадает в базу для рассылки по четвергам «свежая лепка к выходным»</div>
+      <p class="foot-note">* Образец меню. После встречи загрузим ваши реальные позиции, вес и цены</p>
+    </aside>
   </div>
 
-  <p class="note">Макет показывает механику воронки «Хуторка». Точные цены на позиции, вес пирогов и условия доставки подставляются из актуального меню кафе после встречи</p>
 </div>
 
 <script>
-let bState = {type:'banket', guests:25, tier:1000};
-let hState = {pack:'pirogi', ppl:8, deliv:'self'};
+const banquet = {
+  guests: 25,
+  zakuski: { price: 450, name: 'Закуски «Домашняя классика»' },
+  salat:   { price: 350, name: '2 салата на выбор' },
+  hot:     { price: 550, name: '1 горячее домашнее' },
+  bake:    { price: 200, name: 'Морс, чай, хлеб' },
+  cork: true,
+  serv: true,
+  fast: true
+};
 
-function switchTab(t){
-  document.getElementById('view-banquet').style.display = t==='banquet' ? 'flex' : 'none';
-  document.getElementById('view-home').style.display = t==='home' ? 'flex' : 'none';
-  document.getElementById('tab-banquet').setAttribute('aria-selected', t==='banquet');
-  document.getElementById('tab-home').setAttribute('aria-selected', t==='home');
+const orderItems = [
+  { id:'p1', name:'Большой рыбный пирог (~1,2 кг)', sub:'Предзаказ за 1 сутки', price:1250, qty:1 },
+  { id:'p2', name:'Сладкий пирог / ватрушка с творогом (~1 кг)', sub:'Домашняя сдоба из печи', price:850, qty:1 },
+  { id:'p3', name:'Пельмени ручной лепки (1 кг)', sub:'Говядина + свинина, заморозка', price:750, qty:2 },
+  { id:'p4', name:'Манты домашние (1 кг)', sub:'Рубленое мясо и лук', price:820, qty:0 },
+  { id:'p5', name:'Набор «Мужской ужин»', sub:'Сытный комплект на компанию', price:1900, qty:0 }
+];
+const orderOpts = { deliv:false, botdisc:true };
+
+function fmt(n){ return Math.round(n).toLocaleString('ru-RU') + ' ₽'; }
+
+function setTab(t){
+  document.getElementById('v-banquet').style.display = t==='banquet' ? 'grid' : 'none';
+  document.getElementById('v-order').style.display = t==='order' ? 'grid' : 'none';
+  document.getElementById('t-banquet').setAttribute('aria-selected', t==='banquet');
+  document.getElementById('t-order').setAttribute('aria-selected', t==='order');
 }
 
-function wireChips(id, cb){
-  const box = document.getElementById(id);
-  box.addEventListener('click', e => {
-    const btn = e.target.closest('.chip');
-    if(!btn) return;
-    box.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
-    btn.setAttribute('aria-pressed', 'true');
-    cb(btn.dataset.v);
-  });
-}
-
-function syncGuests(v){
+function setGuests(v){
   const n = Math.max(10, Math.min(60, Number(v)||10));
-  bState.guests = n;
-  document.getElementById('b-guests').value = n;
-  document.getElementById('b-guests-num').value = n;
+  banquet.guests = n;
+  document.getElementById('g-range').value = n;
+  document.getElementById('g-num').value = n;
+  document.querySelectorAll('.qn').forEach(b => {
+    b.classList.toggle('on', parseInt(b.textContent,10) === n);
+  });
+  renderBanquet();
+}
+
+document.querySelectorAll('.opts').forEach(group => {
+  const key = group.dataset.group;
+  group.addEventListener('click', e => {
+    const btn = e.target.closest('.opt');
+    if(!btn) return;
+    group.querySelectorAll('.opt').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    banquet[key] = { price: Number(btn.dataset.price), name: btn.dataset.name };
+    renderBanquet();
+  });
+});
+
+function toggleExtra(key){
+  banquet[key] = !banquet[key];
+  document.getElementById('ex-' + key).classList.toggle('on', banquet[key]);
   renderBanquet();
 }
 
 function renderBanquet(){
-  const mult = bState.type === 'catering' ? 1.15 : 1;
-  const total = Math.round(bState.guests * bState.tier * mult / 100) * 100;
-  document.getElementById('b-sum').textContent = 'от ' + total.toLocaleString('ru-RU') + ' ₽';
-  document.getElementById('b-place').textContent = bState.type === 'catering' ? 'Выезд / доставка' : 'Зал в Винзилях';
-  document.getElementById('b-lead').textContent = bState.type === 'catering' ? 'За 2 суток' : 'Лучше за 3-7 дней';
-  document.getElementById('b-toast-n').textContent = bState.guests;
-}
+  const g = banquet.guests;
+  const foodPer = banquet.zakuski.price + banquet.salat.price + banquet.hot.price + banquet.bake.price;
+  const foodSum = foodPer * g;
+  const corkSum = banquet.cork ? 150 * g : 0;
+  const servSum = banquet.serv ? Math.round(foodSum * 0.10) : 0;
+  const sub = foodSum + corkSum + servSum;
+  const discSum = banquet.fast ? Math.round(sub * 0.10) : 0;
+  const total = sub - discSum;
 
-function syncPpl(v){
-  const n = Math.max(2, Math.min(30, Number(v)||2));
-  hState.ppl = n;
-  document.getElementById('h-ppl').value = n;
-  document.getElementById('h-ppl-num').value = n;
-  renderHome();
-}
-
-function renderHome(){
-  const n = hState.ppl;
-  let rec = '';
-  let time = 'Предзаказ за 1 сутки';
-  if(hState.pack === 'pirogi'){
-    const cnt = Math.max(1, Math.ceil(n / 5));
-    rec = cnt + (cnt===1?' пирог':cnt<5?' пирога':' пирогов') + ' · ~' + (cnt*1.2).toFixed(1).replace('.',',') + ' кг';
-  } else if(hState.pack === 'lepk'){
-    const kg = Math.max(2, Math.ceil(n * 0.45));
-    rec = kg + ' кг ручной лепки';
-    time = 'Свежая лепка · в наличии/заказ';
-  } else if(hState.pack === 'uzhin'){
-    rec = Math.max(1, Math.ceil(n / 4)) + ' компл. + горячее';
-  } else {
-    const p = Math.max(1, Math.ceil(n / 6));
-    const kg = Math.max(2, Math.ceil(n * 0.35));
-    rec = p + ' пирога + ' + kg + ' кг лепки';
+  document.getElementById('r-guests').textContent = g;
+  const lines = [
+    [banquet.zakuski.name, fmt(banquet.zakuski.price * g)],
+    [banquet.salat.name,   fmt(banquet.salat.price * g)],
+    [banquet.hot.name,     fmt(banquet.hot.price * g)],
+    [banquet.bake.name,    fmt(banquet.bake.price * g)],
+    ['Пробковый сбор (150 ₽/чел)', banquet.cork ? fmt(corkSum) : '0 ₽'],
+    ['Обслуживание (+10%)', banquet.serv ? fmt(servSum) : '0 ₽']
+  ];
+  let html = lines.map(([k,v]) => `<div class="rc-line"><span>${k}</span><b>${v}</b></div>`).join('');
+  if(banquet.fast){
+    html += `<div class="rc-line disc"><span>Скидка за быструю бронь (−10%)</span><b>−${fmt(discSum)}</b></div>`;
   }
-  document.getElementById('h-rec').textContent = rec;
-  document.getElementById('h-time').textContent = time;
-  document.getElementById('h-mode').textContent = hState.deliv === 'self' ? 'Самовывоз' : 'Доставка по запросу';
+  document.getElementById('r-lines').innerHTML = html;
+  document.getElementById('r-total').textContent = fmt(total);
+  document.getElementById('r-per').textContent = fmt(total / g) + ' / чел';
+}
+
+function renderCartControls(){
+  const box = document.getElementById('cart-items');
+  box.innerHTML = orderItems.map(it => `
+    <div class="mrow">
+      <div>
+        <b>${it.name}</b>
+        <small>${it.sub}</small><br>
+        <span class="mpr">${fmt(it.price)}</span>
+      </div>
+      <div class="cnt">
+        <button onclick="chgQty('${it.id}', -1)">−</button>
+        <span>${it.qty}</span>
+        <button onclick="chgQty('${it.id}', 1)">+</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function chgQty(id, d){
+  const it = orderItems.find(x => x.id === id);
+  if(!it) return;
+  it.qty = Math.max(0, it.qty + d);
+  renderCartControls();
+  renderOrder();
+}
+
+function toggleOrderOpt(k){
+  orderOpts[k] = !orderOpts[k];
+  document.getElementById('ex-' + k).classList.toggle('on', orderOpts[k]);
+  renderOrder();
+}
+
+function renderOrder(){
+  const chosen = orderItems.filter(x => x.qty > 0);
+  let sum = chosen.reduce((a, x) => a + x.price * x.qty, 0);
+  const disc = orderOpts.botdisc ? Math.round(sum * 0.05) : 0;
+  const deliv = (orderOpts.deliv && sum > 0) ? 350 : 0;
+  const total = sum - disc + deliv;
+
+  let html = chosen.length
+    ? chosen.map(x => `<div class="rc-line"><span>${x.name} × ${x.qty}</span><b>${fmt(x.price * x.qty)}</b></div>`).join('')
+    : `<div class="rc-line"><span>Выберите хотя бы одну позицию</span><b>0 ₽</b></div>`;
+  if(deliv > 0) html += `<div class="rc-line"><span>Доставка</span><b>${fmt(deliv)}</b></div>`;
+  if(disc > 0)  html += `<div class="rc-line disc"><span>Скидка за предзаказ (−5%)</span><b>−${fmt(disc)}</b></div>`;
+
+  document.getElementById('o-lines').innerHTML = html;
+  document.getElementById('o-total').textContent = fmt(total);
 }
 
 function showToast(id){
-  const el = document.getElementById(id);
-  el.style.display = 'block';
+  document.getElementById(id).style.display = 'block';
 }
 
-wireChips('b-type', v => { bState.type = v; renderBanquet(); });
-wireChips('b-tier', v => { bState.tier = Number(v); renderBanquet(); });
-wireChips('h-pack', v => { hState.pack = v; renderHome(); });
-wireChips('h-deliv', v => { hState.deliv = v; renderHome(); });
-
 renderBanquet();
-renderHome();
+renderCartControls();
+renderOrder();
 </script>
 </body>
 </html>
