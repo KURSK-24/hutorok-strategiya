@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Стратегия продвижения · Кафе «Хуторок» и Оксана Штейнборн</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#faf5ed;
+  --paper:#fffdf9;
+  --ink:#241914;
+  --muted:#6d5b51;
+  --line:#eadcc9;
+  --terra:#dc581b;
+  --terra-soft:#fce7db;
+  --burgundy:#5e1f18;
+  --gold:#df9f3b;
+  --gold-soft:#fbf0d9;
+  --olive:#435b2b;
+  --olive-soft:#e9efe3;
+  --display:"Cormorant Garamond",Georgia,serif;
+  --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+img{max-width:100%;display:block}
+a{color:inherit}
+
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px 64px;display:flex;flex-direction:column;gap:52px}
+section{display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(26px,4vw,38px);color:var(--burgundy)}
+h3{font-size:17px;font-weight:700}
+p{margin:0}
+ul{margin:0;padding-left:19px;display:flex;flex-direction:column;gap:6px}
+
+.kicker{
+  display:inline-flex;align-self:flex-start;
+  background:var(--gold-soft);color:var(--burgundy);border:1px solid var(--gold);
+  font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  padding:5px 12px;border-radius:999px
+}
+.sub{color:var(--muted);max-width:68ch}
+.cap{font-size:13px;color:var(--muted)}
+
+/* Hero */
+.hero{
+  background:linear-gradient(135deg,var(--burgundy) 0%,#451510 100%);
+  color:#fff8ef;border-radius:0 0 28px 28px;
+  padding:34px 28px;display:grid;grid-template-columns:1.35fr .9fr;gap:26px;align-items:center
+}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding:24px 18px}}
+.hero-l{display:flex;flex-direction:column;gap:16px;min-width:0}
+.logo-box{
+  display:inline-flex;align-items:center;gap:12px;align-self:flex-start;
+  background:#ffffff;color:var(--burgundy);border-radius:16px;padding:8px 14px 8px 10px
+}
+.logo-box img{height:52px;width:52px;object-fit:contain;border-radius:10px}
+.logo-box span{font-weight:700;font-size:14px;line-height:1.25}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(32px,5vw,50px);color:#fff8ef}
+.hero .lead{font-size:17px;color:#f5e6d4;max-width:56ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.meta span{background:rgba(255,248,239,.14);border:1px solid rgba(255,248,239,.22);border-radius:999px;padding:5px 12px;font-size:13px}
+.hero-r{display:flex;flex-direction:column;gap:10px}
+.cover-card{background:var(--paper);border-radius:20px;overflow:hidden;border:3px solid var(--gold)}
+.cover-card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.cover-cap{padding:10px 14px;color:var(--ink);font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.cover-cap b{color:var(--terra)}
+
+/* Tiles */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.num{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.num b{font-family:var(--display);font-size:32px;font-weight:700;color:var(--terra);line-height:1.05}
+.num span{font-size:13.5px;color:var(--muted)}
+
+/* Insight */
+.insight{
+  background:var(--burgundy);color:#fff8ef;border-radius:20px;padding:18px 20px;
+  display:flex;gap:14px;align-items:flex-start
+}
+.insight .ic{
+  flex:none;width:30px;height:30px;border-radius:50%;
+  background:var(--gold);color:var(--burgundy);display:grid;place-items:center;font-weight:700
+}
+.insight b{color:var(--gold)}
+
+/* 2 Phases Banner */
+.phases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.phases{grid-template-columns:1fr}}
+.phase{
+  background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px;
+  display:flex;flex-direction:column;gap:12px;border-top:6px solid var(--terra)
+}
+.phase.p2{border-top-color:var(--olive)}
+.phase .tag{
+  align-self:flex-start;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;
+  background:var(--terra-soft);color:var(--burgundy)
+}
+.phase.p2 .tag{background:var(--olive-soft);color:var(--olive)}
+.phase h3{font-size:20px;color:var(--burgundy)}
+
+/* Cards & Grids */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:820px){.grid3{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card p{font-size:14.5px;color:var(--muted)}
+.pill-num{
+  display:inline-flex;align-self:flex-start;font-size:12px;font-weight:700;
+  background:var(--terra-soft);color:var(--terra);padding:3px 9px;border-radius:999px
+}
+
+/* Menu Gallery */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.g{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.g img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.g .lbl{padding:10px 12px;font-size:13.5px;display:flex;flex-direction:column;gap:2px}
+.g .lbl b{color:var(--burgundy)}
+.g .lbl span{font-size:12.5px;color:var(--muted)}
+
+/* Flows */
+.flows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.flows{grid-template-columns:1fr}}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.fstep{
+  border-radius:12px;padding:10px 14px;background:var(--bg);font-size:14px;
+  display:flex;justify-content:space-between;gap:10px;align-items:center
+}
+.fstep small{font-size:12px;color:var(--muted);text-align:right}
+.fstep.gap{background:transparent;border:2px dashed var(--terra);color:var(--terra);font-weight:600}
+.fstep.new{background:var(--olive-soft);color:var(--ink);font-weight:600}
+.fstep.new small{color:var(--olive)}
+.fstep.end{background:var(--terra);color:#fff;font-weight:700}
+.fstep.end small{color:#fff3ea}
+.down{text-align:center;color:var(--terra);font-weight:700;line-height:1}
+
+/* Proto CTA Box */
+.proto-box{
+  background:linear-gradient(135deg,var(--gold-soft) 0%,var(--terra-soft) 100%);
+  border:2px solid var(--gold);border-radius:22px;padding:22px;
+  display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap
+}
+.proto-box .txt{display:flex;flex-direction:column;gap:6px;max-width:58ch}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--terra);color:#fff;font-weight:700;font-size:15px;text-decoration:none;
+  padding:14px 22px;border-radius:999px;border:0;cursor:pointer
+}
+.btn:hover{background:var(--burgundy)}
+
+/* Two Accounts Bridge */
+.bridge{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}
+@media (max-width:760px){.bridge{grid-template-columns:1fr}.bridge .mid{transform:rotate(90deg);align-self:center}}
+.bridge .mid{display:grid;place-items:center;font-weight:700;font-size:22px;color:var(--terra)}
+.acc{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.acc .hdl{font-size:13px;font-weight:700;color:var(--terra)}
+
+/* Table Now -> Zavod */
+.guess{display:flex;flex-direction:column;gap:10px}
+.gh{display:grid;grid-template-columns:175px minmax(0,1fr) 28px minmax(0,1fr);gap:10px;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+@media (max-width:760px){.gh{display:none}}
+.gr{display:grid;grid-template-columns:175px minmax(0,1fr) 28px minmax(0,1fr);gap:10px;align-items:stretch}
+@media (max-width:760px){.gr{grid-template-columns:1fr}.gr .ar{transform:rotate(90deg);justify-self:center}}
+.gr .fn{font-weight:700;align-self:center;font-size:14.5px}
+.gr .now{background:var(--paper);border:1.5px dashed var(--line);border-radius:14px;padding:10px 14px;font-size:14px;color:var(--muted)}
+.gr .zv{background:var(--olive-soft);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:500}
+.gr .ar{align-self:center;text-align:center;color:var(--terra);font-weight:700;font-size:18px}
+
+/* Rhythm & Formats */
+.rhythm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:860px){.rhythm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.rhythm{grid-template-columns:1fr}}
+.rh{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.rh .hd{background:var(--burgundy);color:var(--gold);font-weight:700;padding:10px 14px;font-size:14.5px}
+.rh ul{padding:12px 14px 14px 30px;font-size:13.5px}
+
+.you{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chip{background:var(--gold-soft);border-radius:999px;padding:6px 12px;font-size:13.5px}
+
+/* Checklist & Timeline */
+.check{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.check{grid-template-columns:1fr}}
+.ck{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;font-size:14px}
+.ck .bx{width:18px;height:18px;border:2px solid var(--terra);border-radius:5px;margin-top:3px}
+.ck small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+
+.next{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.next{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nx{border-radius:16px;padding:14px 16px;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.nx.on{background:var(--burgundy);color:#fff8ef;border-color:var(--burgundy)}
+.nx .s{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--terra)}
+.nx.on .s{color:var(--gold)}
+
+.src{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="hero-l">
+    <div class="logo-box">
+      <img src="assets/avatar.jpg" alt="Кафе Хуторок">
+      <span>Кафе «Хуторок»<br>17 лет домашней кухни</span>
+    </div>
+    <h1>Маркетинг и контент-завод в два шага: от кафе к онлайн-продукту</h1>
+    <p class="lead">Сначала превращаем живую кухню в Винзилях и Тюмени в стабильный поток банкетов, пирогов и полуфабрикатов к январским каникулам. После Нового года на базе этого результата запускаем ваш онлайн-продукт без привязки к одному посёлку</p>
+    <div class="meta">
+      <span>Оксана Штейнборн</span>
+      <span>встреча 02.12.2026</span>
+      <span>р.п. Винзили · Тюмень · онлайн</span>
+    </div>
+  </div>
+  <div class="hero-r">
+    <div class="cover-card">
+      <img src="assets/cover.jpg" alt="Обложка кафе Хуторок">
+      <div class="cover-cap">
+        <span>ВКонтакте <b>853</b> подписчика</span>
+        <span>рейтинг на картах <b>~4.4</b></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <span class="kicker">Что уже есть в проекте</span>
+  <h2>Фундамент, на котором строим систему</h2>
+  <div class="nums">
+    <div class="num"><b>17 лет</b><span>кафе «Хуторок» работает на одной кухне, есть доверие гостей</span></div>
+    <div class="num"><b>60 мест</b><span>банкетный зал + выездной кейтеринг и поминальные обеды</span></div>
+    <div class="num"><b>853</b><span>подписчика в ВК, 611 постов, 174 клипа и 44 позиции в каталоге</span></div>
+    <div class="num"><b>14,1 тыс.</b><span>жителей в Винзилях, до Тюмени ~30 км (25-30 минут по тракту)</span></div>
+  </div>
+  <div class="gal">
+    <div class="g"><img src="assets/bankety.jpg" alt="Банкеты"><div class="lbl"><b>Банкеты от 1 000 ₽</b><span>свадьбы, юбилеи, поминальные обеды</span></div></div>
+    <div class="g"><img src="assets/newyear.jpg" alt="Новый год в Хуторке"><div class="lbl"><b>Праздники и кейтеринг</b><span>выездные фуршеты, предзаказ за 2 суток</span></div></div>
+    <div class="g"><img src="assets/uzhin.jpg" alt="Мужской ужин и полуфабрикаты"><div class="lbl"><b>Полуфабрикаты и пироги</b><span>пельмени, манты, наборы «Мужской ужин»</span></div></div>
+    <div class="g"><img src="assets/obedy.jpg" alt="Обеды от 360 рублей"><div class="lbl"><b>Обеды от 360 ₽</b><span>ежедневная кухня и детские мастер-классы</span></div></div>
+  </div>
+  <div class="insight">
+    <span class="ic">!</span>
+    <p><b>Главная точка роста:</b> сейчас заказы в кафе держатся на звонках по трём телефонам с 08:00 до 20:00, а в Instagram два аккаунта работают без общей воронки. Декабрьские корпоративы на рынке уже в основном распределены, поэтому в декабре не гоним пустые обещания - на живой декабрьской кухне мы строим контент и собираем воронки, чтобы выстрелить в <b>золотые недели января</b></p>
+  </div>
+</section>
+
+<section>
+  <span class="kicker">Архитектура стратегии</span>
+  <h2>Два шага без разрыва: сначала кафе, потом онлайн на всю страну</h2>
+  <div class="phases">
+    <div class="phase">
+      <span class="tag">Шаг 1 · Декабрь → Январь</span>
+      <h3>Продвижение кафе «Хуторок» и вас как хозяйки-эксперта</h3>
+      <ul>
+        <li>Фокус на высокий чек и предзаказы: банкеты, выездной кейтеринг в Тюмень, пироги и наборы полуфабрикатов</li>
+        <li>Вместо «позвоните администратору» - интерактивный калькулятор расчёта и бот приёма заказов в любое время</li>
+        <li>Локальное SEO под Тюмень и Ялуторовский тракт + системные короткие ролики в VK, Reels и Shorts</li>
+        <li>В декабре собираем контент и запускаем воронки к январским каникулам и дальнейшим месяцам</li>
+      </ul>
+    </div>
+    <div class="phase p2">
+      <span class="tag">Шаг 2 · После Нового года</span>
+      <h3>Свой онлайн-продукт без потолка Тюмени и Винзилей</h3>
+      <ul>
+        <li>Не замыкаемся на населении 14-тысячного посёлка и не упираемся в 60 мест зала</li>
+        <li>Кафе и его настроенное продвижение становятся вашим живым кейсом и доказательством результата</li>
+        <li>Личная страница <b>@oksana_shteinborn</b> работает как блог эксперта с 17-летним опытом в общепите</li>
+        <li>Запускаем линейку онлайн-продуктов: от сборника рецептов и техкарт до программы по запуску домашней кухни</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="kicker">Шаг 1 · Кафе «Хуторок»</span>
+  <h2>Три опоры продвижения, чтобы поехали и местные, и Тюмень</h2>
+  <div class="grid3">
+    <div class="card">
+      <span class="pill-num">1 · Контент-завод в соцсетях</span>
+      <h3>Снимаем не просто ватрушку, а доверие к кухне</h3>
+      <p>Выстраиваем рубрики, которые дают охваты и заказы: «Как мы накрываем банкет на 50 человек», «Сколько полуфабрикатов взять на семью на неделю», «17 лет делаем тесто так, чтобы пирог был мягким и завтра». Один ролик сразу уходит в VK Клипы, Reels, Shorts и Telegram</p>
+    </div>
+    <div class="card">
+      <span class="pill-num">2 · Воронки и сбор базы</span>
+      <h3>Убираем звонки с 8 до 20 как единственный вход</h3>
+      <p>Человек считает банкет или набор полуфабрикатов в калькуляторе, попадает в бот в Telegram или VK и оставляет заявку в 2 клика. Дальше база постоянных гостей каждую неделю получает анонс свежей лепки и меню выходного дня для повторных заказов</p>
+    </div>
+    <div class="card">
+      <span class="pill-num">3 · SEO-продвижение по Тюмени</span>
+      <h3>Клиенты находят вас сами из поиска Яндекса</h3>
+      <p>Собираем реальные запросы людей: «недорогой банкет под Тюменью на 40 человек», «пироги на заказ Тюмень», «поминальные обеды», «выездной фуршет». Пишем под них посадочные статьи + усиливаем Яндекс Карты и 2ГИС. Статья работает годами без платы за каждый клик</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="kicker">Воронка Шага 1</span>
+  <h2>Путь гостя и заказчика: сейчас и с воронкой</h2>
+  <div class="flows">
+    <div class="flow">
+      <h3>Сейчас (видно снаружи)</h3>
+      <div class="fstep">Случайный пост или клип в ВК / Instagram</div>
+      <div class="down">↓</div>
+      <div class="fstep">Мини-сайт vk.link или шапка профиля</div>
+      <div class="down">↓</div>
+      <div class="fstep gap">Нужно звонить по телефону с 08:00 до 20:00</div>
+      <div class="down">↓</div>
+      <div class="fstep gap">Кто зашёл вечером или стесняется звонить - уходит</div>
+      <div class="down">↓</div>
+      <div class="fstep">Базы для повторного касания нет</div>
+    </div>
+    <div class="flow">
+      <h3>После настройки контент-завода</h3>
+      <div class="fstep">Короткий ролик, поиск Яндекса или 2ГИС <small>завод + SEO</small></div>
+      <div class="down">↓</div>
+      <div class="fstep new">Калькулятор банкета, пирогов и наборов <small>24/7 онлайн</small></div>
+      <div class="down">↓</div>
+      <div class="fstep">Бот в Telegram / VK забирает заявку и контакт <small>автоматически</small></div>
+      <div class="down">↓</div>
+      <div class="fstep new">Еженедельные анонсы свежей лепки и акций <small>повторные заказы</small></div>
+      <div class="down">↓</div>
+      <div class="fstep end">Предзаказ или бронь даты у администратора</div>
+    </div>
+  </div>
+
+  <div class="proto-box">
+    <div class="txt">
+      <span class="kicker" style="background:var(--paper)">Готовый прототип к встрече</span>
+      <h3>Калькулятор банкета, пирогов и полуфабрикатов для «Хуторка»</h3>
+      <p class="cap" style="color:var(--ink)">Мы уже собрали рабочий макет в ваших цветах. На встрече покажем, как гость из Тюмени или Винзилей сам за 40 секунд считает бюджет стола на 20-60 человек или набор к выходным и сразу передаёт заявку</p>
+    </div>
+    <a class="btn" href="kalkulyatory/">Открыть калькулятор →</a>
+  </div>
+</section>
+
+<section>
+  <span class="kicker">Шаг 2 · После Нового года</span>
+  <h2>Как два ваших аккаунта вместе продают онлайн-продукт</h2>
+  <div class="bridge">
+    <div class="acc">
+      <span class="hdl">@kafe_hutorok_ · ВКонтакте · Сайт</span>
+      <h3>Живой кейс и витрина</h3>
+      <p class="cap">Показывает реальную кухню, отзывы, цифры заказов и то, как вы сами внедрили систему продвижения в локальном бизнесе. Снимает недоверие у тех, кто смотрит вас из других городов</p>
+    </div>
+    <div class="mid">⇄</div>
+    <div class="acc">
+      <span class="hdl">@oksana_shteinborn · Telegram-канал</div>
+      <h3>Экспертный блог и запуск онлайн-продукта</h3>
+      <p class="cap">Отвечает на вопрос «зачем я веду личную страницу». Здесь вы делитесь 17-летним опытом, ошибками, технологиями и собираете аудиторию со всей страны в свой Telegram и воронку онлайн-продукта</p>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="card">
+      <span class="pill-num">Вариант 1 · Массовый вход</span>
+      <h3>Сборник фирменных рецептов и техкарт</h3>
+      <p>Недорогой продукт для широкой аудитории: домашнее тесто, фирменные пироги, ручная лепка полуфабрикатов, заготовки на семью и праздники без лишней возни</p>
+    </div>
+    <div class="card">
+      <span class="pill-num">Вариант 2 · Для тех, кто хочет зарабатывать</span>
+      <h3>Мини-курс по домашней кухне или цеху полуфабрикатов</h3>
+      <p>Как открыть небольшую кухню на заказ с малыми вложениями, посчитать себестоимость, выстроить предзаказы и не прогореть в первый год</p>
+    </div>
+    <div class="card">
+      <span class="pill-num">Вариант 3 · Флагман</span>
+      <h3>Наставничество по организации локального кафе</h3>
+      <p>Разбор меню, команды, банкетных процессов и маркетинга на примере вашего 17-летнего опыта в «Хуторке» для владельцев и управляющих из других регионов</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="kicker">Контент-завод в работе</span>
+  <h2>Что меняется в процессах и что остаётся за вами</h2>
+  <div class="guess">
+    <div class="gh"><span>Участок</span><span>Как сейчас (по открытым данным)</span><span></span><span>Что делает контент-завод</span></div>
+    <div class="gr"><span class="fn">Ролики и клипы</span><div class="now">эпизодическая съёмка блюд и процессов силами семьи</div><span class="ar">→</span><div class="zv">сценарии, заголовки-крючки, нейроописания и короткие ролики на потоке для VK, IG, Shorts</div></div>
+    <div class="gr"><span class="fn">Личный и брендовый блоги</span><div class="now">идут разрозненно, непонятно зачем вести личный</div><span class="ar">→</span><div class="zv">кафе даёт заказы и кейсы, личный блог строит экспертность к Шагу 2</div></div>
+    <div class="gr"><span class="fn">Приём заявок</span><div class="now">3 номера телефона с 08:00 до 20:00</div><span class="ar">→</span><div class="zv">калькулятор + бот приёма заявок круглосуточно</div></div>
+    <div class="gr"><span class="fn">Повторные заказы</span><div class="now">разовые посты на стене ВК</div><span class="ar">→</span><div class="zv">база подписчиков в боте с еженедельными анонсами лепки и меню</div></div>
+    <div class="gr"><span class="fn">Поиск из Тюмени</span><div class="now">карточки в 2ГИС / Яндексе и сарафан</div><span class="ar">→</span><div class="zv">SEO-движок: статьи под спрос на банкеты, пироги, кейтеринг и поминальные</div></div>
+  </div>
+
+  <div class="rhythm">
+    <div class="rh"><div class="hd">Декабрь · Сборка</div><ul><li>упаковка точек входа</li><li>калькулятор и бот заказов</li><li>контент на живой кухне под январь</li></ul></div>
+    <div class="rh"><div class="hd">Январь · Золотые недели</div><ul><li>дожим заявок на праздники и зиму</li><li>сбор базы постоянных гостей</li><li>первые замеры переходов и заказов</li></ul></div>
+    <div class="rh"><div class="hd">Февраль · Усиление SEO</div><ul><li>статьи под спрос Тюмени и трассы</li><li>регулярный ритм роликов и рассылок</li><li>фиксация кейса в цифрах</li></ul></div>
+    <div class="rh"><div class="hd">После · Шаг 2 (онлайн)</div><ul><li>упаковка личного блога и экспертности</li><li>лид-магнит и тест онлайн-продукта</li><li>запуск продаж на всю страну</li></ul></div>
+  </div>
+
+  <div class="you">
+    <b>За вами и вашей командой остаётся:</b>
+    <span class="chip">согласование готового (1-2 часа в неделю)</span>
+    <span class="chip">живые кадры кухни и блюд с места</span>
+    <span class="chip">приём звонков и организация заказов</span>
+    <span class="chip">ваша экспертиза для онлайн-продукта</span>
+  </div>
+
+  <p class="cap">Мы не выезжаем на съёмку мероприятий и не работаем видеооператорами событий. Живые материалы с кухни снимает ваша команда, а всю систему смыслов, текстов, воронок, коротких роликов и SEO-продвижения берём на себя. Дальше вы сами выбираете формат: передать настроенную систему вам, обучить помощника/дочку или вести всё с нами как с агентством</p>
+</section>
+
+<section>
+  <span class="kicker">На встрече 02.12</span>
+  <h2>Вопросы, которые уточняем сегодня</h2>
+  <div class="check">
+    <div class="ck"><span class="bx"></span><span>Что приносит основную маржу сейчас<small>банкеты, поминальные, кейтеринг, пироги или полуфабрикаты</small></span></div>
+    <div class="ck"><span class="bx"></span><span>Сколько заказов в январе считаете хорошим стартом<small>чтобы привязать воронки к реальной загрузке кухни</small></span></div>
+    <div class="ck"><span class="bx"></span><span>Как устроен приём заявок внутри<small>кто отвечает за бот/телефон, какие условия предоплаты</small></span></div>
+    <div class="ck"><span class="bx"></span><span>Что происходит в личном Instagram @oksana_shteinborn<small>какие темы уже откликаются людям и что хотите продавать онлайн</small></span></div>
+    <div class="ck"><span class="bx"></span><span>Какие материалы уже есть на руках<small>актуальное банкетное меню, прайс на пироги и полуфабрикаты, фото блюд</small></span></div>
+    <div class="ck"><span class="bx"></span><span>Кто в команде участвует в контенте<small>вы, дочка, администратор Марина - распределяем роли без перегруза</small></span></div>
+  </div>
+  <div class="next">
+    <div class="nx"><span class="s">Сделано</span><b>Разбор и стратегия</b><span class="cap">VK, геосервисы, два шага и прототип калькулятора</span></div>
+    <div class="nx on"><span class="s">Сейчас</span><b>Встреча в 15:00</b><span class="cap">уточняем приоритеты и выбираем формат запуска</span></div>
+    <div class="nx"><span class="s">Декабрь</span><b>Запуск Шага 1</b><span class="cap">калькулятор, бот, SEO-база и первые серии контента</span></div>
+    <div class="nx"><span class="s">После НГ</span><b>Переход к Шагу 2</b><span class="cap">упаковка личного бренда и тест онлайн-продукта</span></div>
+  </div>
+</section>
+
+<footer class="src">
+  <p>Подготовлено к встрече 02.12.2026 на основе открытых данных сообщества ВКонтакте vk.com/kafee.hutorok (853 подписчика, 611 постов, 174 клипа, 44 товара), мини-сайта vk.link/kafee.hutorok, карточек в 2ГИС и Яндекс Картах. Данные закрытых профилей Instagram в расчёт не зашиты и уточняются на встрече</p>
+</footer>
+
+</div>
+</body>
+</html>
