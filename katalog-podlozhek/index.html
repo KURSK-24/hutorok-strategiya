@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Каталог подложек (104 вертикальных видео) · Кафе «Хуторок»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#171717; --muted:#64748b;
+  --line:#e2e8f0; --accent:#c82829; --pine:#14452f; --font:"Montserrat",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;padding-bottom:96px}
+.wrap{max-width:1260px;margin:0 auto;padding:18px 14px}
+
+.head{
+  background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;
+  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;
+}
+.head h1{margin:0 0 4px;font-size:clamp(18px,2.6vw,24px);font-weight:800}
+.head p{margin:0;color:var(--muted);font-size:13px}
+.count-pill{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;font-weight:800;padding:7px 13px;border-radius:999px;font-size:12.5px}
+
+.toolbar{
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px;
+}
+.toolbar input{
+  font:inherit;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;min-width:210px;flex:1;
+}
+.fbtn{
+  font:inherit;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:10px;
+  border:1.5px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;
+}
+.fbtn.active{background:var(--pine);border-color:var(--pine);color:#fff}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px}
+.card{
+  background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden;
+  cursor:pointer;transition:.12s;display:flex;flex-direction:column;position:relative;
+}
+.card:hover{border-color:#94a3b8}
+.card.sel{border-color:var(--accent);box-shadow:0 6px 18px rgba(200,40,41,.2)}
+.thumb-wrap{position:relative;aspect-ratio:9/16;background:#0f172a;overflow:hidden}
+.thumb-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.code-tag{
+  position:absolute;top:8px;left:8px;background:rgba(15,23,42,.86);color:#fde047;
+  font-weight:800;font-size:13px;padding:4px 9px;border-radius:8px;
+}
+.dur-tag{
+  position:absolute;bottom:8px;right:8px;background:rgba(15,23,42,.82);color:#fff;
+  font-weight:700;font-size:11.5px;padding:3px 8px;border-radius:7px;
+}
+.sel-mark{
+  position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;
+  background:rgba(255,255,255,.9);border:2px solid #cbd5e1;display:grid;place-items:center;
+  font-weight:900;font-size:14px;color:transparent;
+}
+.card.sel .sel-mark{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.meta{padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.meta b{font-size:11.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta span{font-size:11px;color:var(--muted);font-weight:600}
+
+.dock{
+  position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
+  border-top:1px solid var(--line);padding:12px 16px;z-index:20;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  box-shadow:0 -8px 24px rgba(0,0,0,.08);
+}
+.dock-info{font-size:13px;font-weight:700;max-width:70ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dock-btns{display:flex;gap:8px;align-items:center}
+.btn-copy{
+  font:inherit;font-weight:800;font-size:13.5px;background:var(--accent);color:#fff;
+  border:0;border-radius:10px;padding:10px 16px;cursor:pointer;
+}
+.btn-clear{
+  font:inherit;font-weight:700;font-size:12.5px;background:#f1f5f9;color:var(--ink);
+  border:1px solid var(--line);border-radius:10px;padding:9px 13px;cursor:pointer;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <div>
+      <h1>Каталог подложек «Хуторок» (вертикальные видео)</h1>
+      <p>Нажимай на нужные кадры - внизу соберётся список номеров для монтажа или нарезки</p>
+    </div>
+    <div class="count-pill" id="totalPill">104 видео</div>
+  </header>
+
+  <section class="toolbar">
+    <input id="q" type="search" placeholder="Поиск по номеру (#014) или имени файла...">
+    <button class="fbtn active" data-f="all">Все (104)</button>
+    <button class="fbtn" data-f="hd">FullHD 1080×1920</button>
+    <button class="fbtn" data-f="short">Короткие (до 4 с)</button>
+    <button class="fbtn" data-f="mid">Средние (4-8 с)</button>
+    <button class="fbtn" data-f="long">Длинные (8+ с)</button>
+  </section>
+
+  <main class="grid" id="grid"></main>
+</div>
+
+<div class="dock">
+  <div class="dock-info" id="dockInfo">Выбрано: 0 (нажми на карточки выше)</div>
+  <div class="dock-btns">
+    <button class="btn-clear" id="clearBtn" type="button">Сбросить</button>
+    <button class="btn-copy" id="copyBtn" type="button">📋 Скопировать выбранные номера</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+const CLIPS = window.CLIPS || [];
+let filter = "all";
+let query = "";
+const selected = new Set();
+
+function match(c){
+  if(filter === "hd" && c.res !== "1080x1920") return false;
+  if(filter === "short" && c.dur > 4.0) return false;
+  if(filter === "mid" && (c.dur <= 4.0 || c.dur > 8.0)) return false;
+  if(filter === "long" && c.dur <= 8.0) return false;
+  if(query){
+    const s = (c.code + " " + c.file).toLowerCase();
+    if(!s.includes(query)) return false;
+  }
+  return true;
+}
+
+function render(){
+  const list = CLIPS.filter(match);
+  document.getElementById("totalPill").textContent = `Показано: ${list.length} из ${CLIPS.length}`;
+  const grid = document.getElementById("grid");
+  grid.innerHTML = list.map(c => {
+    const isSel = selected.has(c.id);
+    return `
+      <article class="card ${isSel ? "sel" : ""}" data-id="${c.id}">
+        <div class="thumb-wrap">
+          <img src="${c.thumb}" loading="lazy" alt="${c.code}">
+          <span class="code-tag">${c.code}</span>
+          <span class="dur-tag">${c.dur} с</span>
+          <span class="sel-mark">✓</span>
+        </div>
+        <div class="meta">
+          <b title="${c.file}">${c.file}</b>
+          <span>${c.res} · ${c.dur} с</span>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  grid.querySelectorAll(".card").forEach(el => {
+    el.addEventListener("click", () => {
+      const id = Number(el.dataset.id);
+      if(selected.has(id)) selected.delete(id); else selected.add(id);
+      renderDock();
+      el.classList.toggle("sel", selected.has(id));
+    });
+  });
+  renderDock();
+}
+
+function renderDock(){
+  const arr = CLIPS.filter(c => selected.has(c.id));
+  const info = document.getElementById("dockInfo");
+  if(!arr.length){
+    info.textContent = "Выбрано: 0 (нажми на карточки выше)";
+  } else {
+    info.textContent = `Выбрано (${arr.length}): ` + arr.map(c => `${c.code} (${c.dur}с)`).join(", ");
+  }
+}
+
+document.querySelectorAll(".fbtn").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".fbtn").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  filter = b.dataset.f;
+  render();
+}));
+
+document.getElementById("q").addEventListener("input", e => {
+  query = e.target.value.trim().toLowerCase();
+  render();
+});
+
+document.getElementById("clearBtn").addEventListener("click", () => {
+  selected.clear();
+  render();
+});
+
+document.getElementById("copyBtn").addEventListener("click", () => {
+  const arr = CLIPS.filter(c => selected.has(c.id));
+  if(!arr.length) return;
+  const txt = arr.map(c => `${c.code} - ${c.file} (${c.dur}с)`).join("\n");
+  navigator.clipboard.writeText(txt).then(() => {
+    const btn = document.getElementById("copyBtn");
+    const old = btn.textContent;
+    btn.textContent = "✅ Скопировано!";
+    setTimeout(() => btn.textContent = old, 2000);
+  });
+});
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Новогодний стол за 30 минут своими руками · Кафе «Хуторок»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap">
+<style>
+:root{
+  --bg:#f4f8f5;
+  --card:#ffffff;
+  --pine:#14452f;
+  --pine-dark:#0d3020;
+  --pine-soft:#e6f2eb;
+  --berry:#c82829;
+  --berry-dark:#9e1c1d;
+  --berry-soft:#fdecec;
+  --gold:#f59e0b;
+  --gold-soft:#fef3c7;
+  --ink:#17211c;
+  --muted:#5a6961;
+  --line:#dce7e0;
+  --font:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(circle at 12% 8%,#e8f5ec 0%,transparent 35%),
+             radial-gradient(circle at 88% 12%,#fef3c7 0%,transparent 32%),
+             var(--bg);
+  color:var(--ink);
+  font-family:var(--font);
+  font-size:14.5px;
+  line-height:1.5;
+  overflow-x:hidden;
+}
+
+/* Новогодняя гирлянда сверху */
+.garland{
+  height:14px;
+  background:repeating-linear-gradient(90deg,var(--pine) 0 24px,var(--berry) 24px 48px,var(--gold) 48px 72px);
+  opacity:.9;
+}
+
+/* Снежинки на фоне */
+.snow-layer{
+  position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;opacity:.55;
+}
+.flake{
+  position:absolute;top:-24px;color:#fff;text-shadow:0 1px 4px rgba(20,69,47,.25);
+  animation:fall linear infinite;user-select:none;
+}
+@keyframes fall{
+  0%{transform:translateY(-20px) rotate(0deg);opacity:0}
+  10%{opacity:.9}
+  90%{opacity:.9}
+  100%{transform:translateY(105vh) rotate(360deg);opacity:0}
+}
+
+.wrap{
+  position:relative;z-index:1;
+  max-width:1040px;margin:0 auto;padding:18px 16px 64px;
+  display:flex;flex-direction:column;gap:18px;
+}
+
+/* Шапка */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.brand-ico{
+  width:46px;height:46px;border-radius:14px;background:var(--pine);color:#fff;
+  display:grid;place-items:center;font-size:24px;box-shadow:0 6px 16px rgba(20,69,47,.2);
+}
+.brand b{font-size:16px;display:block;color:var(--pine-dark)}
+.brand small{color:var(--muted);font-size:12px;font-weight:600}
+.pill-top{
+  background:var(--gold-soft);color:#92400e;border:1px solid #fcd34d;
+  font-weight:700;font-size:12px;padding:7px 13px;border-radius:999px;
+}
+
+/* Герой с ёлочками и шариками */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--pine-dark) 0%,var(--pine) 60%,#1d5c40 100%);
+  color:#fff;border-radius:24px;padding:28px 26px;
+  box-shadow:0 16px 38px rgba(13,48,32,.22);
+}
+.hero-decor{
+  position:absolute;right:18px;top:14px;display:flex;gap:10px;font-size:32px;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));
+}
+.ornament{display:inline-block;animation:swing 3.4s ease-in-out infinite;transform-origin:top center}
+.ornament:nth-child(2){animation-delay:.6s}
+.ornament:nth-child(3){animation-delay:1.2s}
+@keyframes swing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+
+.hero-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+  padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:12px;
+}
+.hero h1{
+  margin:0 0 10px;font-size:clamp(22px,3.6vw,32px);font-weight:900;line-height:1.15;
+  max-width:22ch;
+}
+.hero h1 span{color:#fde047}
+.hero p{margin:0;color:rgba(255,255,255,.88);max-width:60ch;font-size:14.5px}
+
+/* Панель управления: гости + режим */
+.controls{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:18px 20px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;
+  box-shadow:0 6px 20px rgba(20,69,47,.05);
+}
+.ctrl-group{display:flex;flex-direction:column;gap:8px}
+.ctrl-label{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.guest-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.g-btn{
+  font:inherit;font-weight:700;font-size:13px;
+  border:1.5px solid var(--line);background:#fff;color:var(--ink);
+  padding:8px 14px;border-radius:12px;cursor:pointer;transition:.15s;
+}
+.g-btn:hover{border-color:var(--pine)}
+.g-btn.active{background:var(--berry);border-color:var(--berry);color:#fff;box-shadow:0 4px 12px rgba(200,40,41,.25)}
+
+.stepper{
+  display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;
+}
+.stepper button{
+  font:inherit;font-weight:800;font-size:16px;width:36px;height:36px;border:0;background:#f8faf9;cursor:pointer;color:var(--pine);
+}
+.stepper span{min-width:38px;text-align:center;font-weight:800;font-size:14px}
+
+.mode-btns{display:flex;flex-wrap:wrap;gap:8px}
+.m-btn{
+  font:inherit;font-weight:700;font-size:12.5px;
+  border:1.5px solid var(--line);background:#fff;color:var(--muted);
+  padding:8px 13px;border-radius:12px;cursor:pointer;transition:.15s;
+}
+.m-btn.active{background:var(--pine);border-color:var(--pine);color:#fff}
+
+/* Сетка: блюда слева + список покупок справа */
+.layout{display:grid;grid-template-columns:1.3fr .9fr;gap:18px;align-items:start}
+@media (max-width:880px){.layout{grid-template-columns:1fr}}
+
+.cards{display:flex;flex-direction:column;gap:14px}
+.dish{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;
+  display:flex;flex-direction:column;gap:10px;
+  box-shadow:0 4px 16px rgba(20,69,47,.04);
+}
+.dish-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.dish-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;
+  background:var(--pine-soft);color:var(--pine-dark);
+}
+.dish-time{
+  font-size:12px;font-weight:800;color:var(--berry);background:var(--berry-soft);
+  padding:4px 10px;border-radius:999px;white-space:nowrap;
+}
+.dish h3{margin:0;font-size:17px;font-weight:800;color:var(--pine-dark)}
+.dish-why{margin:0;font-size:13.5px;color:var(--muted)}
+.ing-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 12px;
+  background:#f8fbf9;border:1px solid var(--line);border-radius:12px;padding:10px 12px;
+}
+.ing-item{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.ing-item b{color:var(--pine-dark);white-space:nowrap}
+.dish-steps{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink)}
+.dish-steps li{margin-bottom:4px}
+.secret{
+  background:var(--gold-soft);border-left:4px solid var(--gold);border-radius:8px;
+  padding:9px 12px;font-size:13px;color:#78350f;font-weight:600;
+}
+
+/* Правая колонка: список покупок и таймер 30 минут */
+.side{display:flex;flex-direction:column;gap:14px;position:sticky;top:14px}
+@media (max-width:880px){.side{position:static}}
+
+.box{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;
+  display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 24px rgba(20,69,47,.06);
+}
+.box-hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.box-hd h2{margin:0;font-size:16px;font-weight:800;color:var(--pine-dark)}
+.box-hd span{font-size:12px;font-weight:700;color:var(--muted)}
+
+.shop-list{display:flex;flex-direction:column;gap:6px;max-height:380px;overflow-y:auto;padding-right:4px}
+.shop-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:7px 10px;border-radius:10px;background:#f8fbf9;border:1px solid transparent;cursor:pointer;font-size:13px;
+}
+.shop-row:hover{border-color:var(--line)}
+.shop-row input{accent-color:var(--pine);width:16px;height:16px;cursor:pointer}
+.shop-row.checked{opacity:.5;text-decoration:line-through}
+.shop-left{display:flex;align-items:center;gap:8px}
+.shop-qty{font-weight:800;color:var(--pine-dark);white-space:nowrap}
+
+.copy-btn{
+  font:inherit;font-weight:800;font-size:14px;
+  background:var(--pine);color:#fff;border:0;border-radius:14px;padding:12px 16px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.15s;
+}
+.copy-btn:hover{background:var(--pine-dark)}
+.copy-status{font-size:12px;font-weight:700;color:var(--pine);text-align:center;min-height:16px}
+
+/* Таймлайн 30 минут */
+.timeline{display:flex;flex-direction:column;gap:8px}
+.tl-row{display:flex;gap:10px;align-items:flex-start;font-size:13px}
+.tl-min{
+  min-width:62px;font-weight:800;font-size:12px;color:#fff;background:var(--berry);
+  border-radius:8px;padding:3px 7px;text-align:center;
+}
+
+/* Блок Хуторка внизу */
+.hutorok-gift{
+  background:linear-gradient(135deg,#fff8eb 0%,#fdecec 100%);
+  border:2px dashed var(--berry);border-radius:22px;padding:22px;
+  display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;
+}
+.hutorok-gift h3{margin:0 0 6px;font-size:18px;font-weight:900;color:var(--berry-dark)}
+.hutorok-gift p{margin:0;font-size:13.5px;color:var(--ink);max-width:62ch}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap}
+.cta-primary{
+  text-decoration:none;font-weight:800;font-size:13.5px;
+  background:var(--berry);color:#fff;padding:11px 18px;border-radius:12px;
+  box-shadow:0 6px 16px rgba(200,40,41,.25);
+}
+.cta-sec{
+  text-decoration:none;font-weight:700;font-size:13.5px;
+  background:#fff;color:var(--pine-dark);border:1.5px solid var(--pine);padding:10px 16px;border-radius:12px;
+}
+</style>
+</head>
+<body>
+<div class="garland"></div>
+<div class="snow-layer" id="snow"></div>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-ico">🎄</div>
+      <div>
+        <b>Кафе «Хуторок»</b>
+        <small>17 лет домашней кухни без магазинной химии</small>
+      </div>
+    </div>
+    <div class="pill-top">🎁 Подарок подписчикам · 0 ₽</div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-decor" aria-hidden="true">
+      <span class="ornament">🎄</span>
+      <span class="ornament">🪩</span>
+      <span class="ornament">🎁</span>
+    </div>
+    <div class="hero-tag">✨ Новогодний спасатель · без майонезных тазиков и кулинарии из магазина</div>
+    <h1>Новогодний стол за <span>30 минут</span> своими руками</h1>
+    <p>Никакой варки картошки по 2 часа и готовых салатов с витрины. Выбирай, сколько человек за столом - калькулятор сам пересчитает граммы и соберёт точный список покупок на 5 сытных блюд</p>
+  </section>
+
+  <section class="controls">
+    <div class="ctrl-group">
+      <div class="ctrl-label">Сколько человек за столом?</div>
+      <div class="guest-btns">
+        <button class="g-btn" data-g="2">2 (вдвоём)</button>
+        <button class="g-btn active" data-g="4">4 (семья)</button>
+        <button class="g-btn" data-g="6">6 (с друзьями)</button>
+        <button class="g-btn" data-g="10">10 (компания)</button>
+        <div class="stepper" title="Точное число гостей">
+          <button id="gMinus" type="button">-</button>
+          <span id="gVal">4</span>
+          <button id="gPlus" type="button">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ctrl-group">
+      <div class="ctrl-label">Формат стола</div>
+      <div class="mode-btns">
+        <button class="m-btn active" data-m="all">🎄 Полный стол (5 блюд)</button>
+        <button class="m-btn" data-m="man">🥩 Мужской / сытный (3 блюда)</button>
+        <button class="m-btn" data-m="guests">⚡ Гости через 40 минут</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="layout">
+    <section class="cards" id="dishesWrap"></section>
+
+    <aside class="side">
+      <div class="box">
+        <div class="box-hd">
+          <h2>🛒 Список покупок</h2>
+          <span id="shopMeta">на 4 чел.</span>
+        </div>
+        <div class="shop-list" id="shopList"></div>
+        <button class="copy-btn" id="copyBtn" type="button">📋 Скопировать список в заметки</button>
+        <div class="copy-status" id="copyStatus"></div>
+      </div>
+
+      <div class="box">
+        <div class="box-hd">
+          <h2>⏱ План на 30 минут</h2>
+          <span>что за чем делать</span>
+        </div>
+        <div class="timeline">
+          <div class="tl-row"><span class="tl-min">0-5 мин</span><span>Ставим сковороду греться, достаём мясо, натираем солью и перцем</span></div>
+          <div class="tl-row"><span class="tl-min">5-15 мин</span><span>Обжариваем мясо с чесноком и маслом. Пока жарится - рубим огурцы, курицу и зелень в два салата</span></div>
+          <div class="tl-row"><span class="tl-min">15-23 мин</span><span>Снимаем мясо под фольгу отдыхать, на той же сковороде за 6 минут подрумяниваем сырные конвертики</span></div>
+          <div class="tl-row"><span class="tl-min">23-30 мин</span><span>Заправляем салаты, собираем десерт с мандаринами в стаканах и ставим всё на стол</span></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <section class="hutorok-gift">
+    <div>
+      <h3>🎁 Живёте в Винзилях, Тюмени или по Ялуторовскому тракту?</h3>
+      <p>Не хочется тратить даже 30 минут у плиты 31 декабря? В нашем калькуляторе можно за 2 минуты заказать горячие домашние пироги, пельмени и манты ручной лепки прямо с кухни «Хуторка»</p>
+    </div>
+    <div class="cta-row">
+      <a class="cta-primary" href="https://kursk-24.github.io/hutorok-strategiya/kalkulyatory/" target="_blank" rel="noopener">🥧 Заказать готовое в Хуторке</a>
+      <a class="cta-sec" href="https://t.me/wecooktogether0" target="_blank" rel="noopener">📲 Канал Хуторка в Telegram</a>
+    </div>
+  </section>
+</div>
+
+<script>
+const DISHES = [
+  {
+    id:"meat",
+    modes:["all","man","guests"],
+    badge:"🥩 Горячее",
+    time:"12 минут",
+    title:"Сочное мясо с чесночным маслом на сковороде",
+    why:"Вместо 2,5 часов в духовке. Мясо не сохнет, даёт корочку за счёт горячей сковороды и сливочного масла",
+    ingredients:[
+      {name:"Свиная корейка/шея или бедро индейки", per1:180, unit:"г", cat:"Мясо"},
+      {name:"Сливочное масло 82,5%", per1:12, unit:"г", cat:"Молочка"},
+      {name:"Чеснок", per1:0.5, unit:"зуб.", cat:"Овощи"},
+      {name:"Растительное масло", per1:8, unit:"мл", cat:"Бакалея"},
+      {name:"Соль и чёрный перец", per1:1, unit:"по вкусу", cat:"Бакалея", fixed:true}
+    ],
+    steps:[
+      "Нарежь мясо порционными кусками толщиной 1,5-2 см и обсуши бумажным полотенцем (иначе будет тушиться, а не жариться)",
+      "Раскали сковороду, жарь по 3-4 минуты с каждой стороны до золотистой корочки",
+      "За 2 минуты до конца брось сливочное масло и раздавленный чеснок, полей мясо ароматным маслом и накрой тарелкой на 5 минут"
+    ],
+    secret:"Секрет кухни: мясо солим прямо перед сковородой, а не за час - так сок остаётся внутри"
+  },
+  {
+    id:"konvert",
+    modes:["all","man","guests"],
+    badge:"🧀 Тёплая закуска",
+    time:"8 минут",
+    title:"Хрустящие сырные конвертики с ветчиной и зеленью",
+    why:"Готовятся без духовки прямо на сухой сковороде. Мужики сметают их со стола первыми",
+    ingredients:[
+      {name:"Тонкий армянский лаваш", per1:0.5, unit:"лист", cat:"Хлеб"},
+      {name:"Сыр твёрдый или сулугуни", per1:45, unit:"г", cat:"Молочка"},
+      {name:"Ветчина или отварная/копчёная грудка", per1:45, unit:"г", cat:"Мясо"},
+      {name:"Свежий укроп/петрушка", per1:6, unit:"г", cat:"Овощи"}
+    ],
+    steps:[
+      "Натри сыр, мелко нарежь ветчину и зелень, смешай в миске",
+      "Нарежь лаваш широкими полосками, выложи начинку и сверни треугольником или конвертом",
+      "Подрумянь на сухой сковороде по 1,5 минуты с каждой стороны до хруста и расплавленного сыра"
+    ],
+    secret:"Секрет кухни: если смешать сулугуни и обычный твёрдый сыр 50/50, начинка будет тянуться как из печи"
+  },
+  {
+    id:"salad1",
+    modes:["all","man"],
+    badge:"🥗 Сытный салат",
+    time:"7 минут",
+    title:"Хрустящий салат с копчёной курицей без майонеза",
+    why:"Никакой варки картошки и морковки. Сытный как оливье, но свежий и без тяжести 1 января",
+    ingredients:[
+      {name:"Копчёная куриная грудка или окорочок", per1:70, unit:"г", cat:"Мясо"},
+      {name:"Свежий огурец", per1:60, unit:"г", cat:"Овощи"},
+      {name:"Консервированная кукуруза", per1:40, unit:"г", cat:"Бакалея"},
+      {name:"Сметана 20% + 1 ч.л. горчицы", per1:30, unit:"г", cat:"Молочка"},
+      {name:"Белый батон (для быстрых сухариков)", per1:25, unit:"г", cat:"Хлеб"}
+    ],
+    steps:[
+      "Нарежь кубиком курицу и свежий огурец, добавь кукурузу без жидкости",
+      "Кубики батона подсуши на сковороде за 3 минуты со щепоткой соли",
+      "Заправь сметаной с горчицей прямо перед подачей и посыпь сухариками сверху, чтобы хрустели"
+    ],
+    secret:"Секрет кухни: сухарики никогда не мешай в салат заранее - они размокнут за 10 минут"
+  },
+  {
+    id:"salad2",
+    modes:["all","guests"],
+    badge:"🍊 Праздничный салат",
+    time:"5 минут",
+    title:"Новогодний салат с мандаринами, сыром и орехами",
+    why:"Даёт на столе запах праздника и яркий цвет. Собирается ровно за 5 минут на одном блюде",
+    ingredients:[
+      {name:"Микс салатных листьев или пекинская капуста", per1:35, unit:"г", cat:"Овощи"},
+      {name:"Мандарины сладкие", per1:1, unit:"шт", cat:"Фрукты"},
+      {name:"Сыр фета или моцарелла мини", per1:40, unit:"г", cat:"Молочка"},
+      {name:"Грецкие орехи", per1:12, unit:"г", cat:"Бакалея"},
+      {name:"Оливковое/растительное масло + мёд", per1:10, unit:"г", cat:"Бакалея"}
+    ],
+    steps:[
+      "Выложи на широкую плоскую тарелку листья салата и очищенные дольки мандарина",
+      "Раскроши сверху фету (или выложи шарики моцареллы) и порубленные орехи",
+      "Сбрызни смесью масла, капли мёда и мандаринового сока"
+    ],
+    secret:"Секрет кухни: вместо дорогой руколы отлично работает хрустящая верхняя часть пекинской капусты"
+  },
+  {
+    id:"dessert",
+    modes:["all"],
+    badge:"🍨 Десерт без духовки",
+    time:"5 минут",
+    title:"Новогодний крем-десерт с мандаринами в стаканах",
+    why:"Не нужно печь коржи. Выглядит красиво, готовится за 5 минут, не оставляет тяжести",
+    ingredients:[
+      {name:"Мягкий творожок или творожный сыр", per1:80, unit:"г", cat:"Молочка"},
+      {name:"Сливки 20-33% или сметана + сахарная пудра", per1:35, unit:"г", cat:"Молочка"},
+      {name:"Песочное печенье", per1:30, unit:"г", cat:"Хлеб"},
+      {name:"Мандарины", per1:1, unit:"шт", cat:"Фрукты"},
+      {name:"Шоколад для посыпки", per1:10, unit:"г", cat:"Бакалея"}
+    ],
+    steps:[
+      "Раскроши печенье на дно прозрачных стаканов или креманок",
+      "Смешай творожный сыр/творожок со сливками и сахарной пудрой за 1 минуту вилкой или венчиком",
+      "Выложи крем, дольки мандарина и посыпь тёртым шоколадом"
+    ],
+    secret:"Секрет кухни: если положить 2-3 стакана в холодильник на 15 минут, пока жарится горячее, вкус будет как у чизкейка"
+  }
+];
+
+let guests = 4;
+let mode = "all";
+const checkedItems = new Set();
+
+function fmtQty(val, unit, fixed){
+  if(fixed) return unit;
+  const total = val * guests;
+  if(unit === "г" || unit === "мл"){
+    if(total >= 1000) return (Math.round(total/100)/10) + " кг";
+    return Math.ceil(total / 10) * 10 + " " + unit;
+  }
+  if(unit === "шт" || unit === "зуб."){
+    return Math.ceil(total) + " " + unit;
+  }
+  if(unit === "лист"){
+    const n = Math.ceil(total);
+    return n + (n === 1 ? " лист" : n < 5 ? " листа" : " листов");
+  }
+  return Math.ceil(total) + " " + unit;
+}
+
+function render(){
+  document.getElementById("gVal").textContent = guests;
+  document.getElementById("shopMeta").textContent = `на ${guests} чел.`;
+  document.querySelectorAll(".g-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.g) === guests));
+  document.querySelectorAll(".m-btn").forEach(b => b.classList.toggle("active", b.dataset.m === mode));
+
+  const visible = DISHES.filter(d => d.modes.includes(mode));
+  const wrap = document.getElementById("dishesWrap");
+  wrap.innerHTML = visible.map(d => `
+    <article class="dish">
+      <div class="dish-top">
+        <span class="dish-badge">${d.badge}</span>
+        <span class="dish-time">⏱ ${d.time}</span>
+      </div>
+      <h3>${d.title}</h3>
+      <p class="dish-why">${d.why}</p>
+      <div class="ing-grid">
+        ${d.ingredients.map(i => `<div class="ing-item"><span>${i.name}</span><b>${fmtQty(i.per1, i.unit, i.fixed)}</b></div>`).join("")}
+      </div>
+      <ol class="dish-steps">${d.steps.map(s => `<li>${s}</li>`).join("")}</ol>
+      <div class="secret">💡 ${d.secret}</div>
+    </article>
+  `).join("");
+
+  // Агрегация списка покупок
+  const map = new Map();
+  visible.forEach(d => d.ingredients.forEach(i => {
+    const key = i.name + "|" + i.unit;
+    if(!map.has(key)) map.set(key, {...i, totalPer1: 0});
+    map.get(key).totalPer1 += i.per1;
+  }));
+
+  const shop = document.getElementById("shopList");
+  shop.innerHTML = Array.from(map.entries()).map(([key, item]) => {
+    const isChecked = checkedItems.has(key);
+    const qty = fmtQty(item.totalPer1, item.unit, item.fixed);
+    return `
+      <label class="shop-row ${isChecked ? "checked" : ""}">
+        <span class="shop-left">
+          <input type="checkbox" data-k="${key}" ${isChecked ? "checked" : ""}>
+          <span>${item.name}</span>
+        </span>
+        <span class="shop-qty">${qty}</span>
+      </label>
+    `;
+  }).join("");
+
+  shop.querySelectorAll("input").forEach(inp => {
+    inp.addEventListener("change", e => {
+      const k = e.target.dataset.k;
+      if(e.target.checked) checkedItems.add(k); else checkedItems.delete(k);
+      render();
+    });
+  });
+}
+
+document.querySelectorAll(".g-btn").forEach(b => b.addEventListener("click", () => { guests = Number(b.dataset.g); render(); }));
+document.querySelectorAll(".m-btn").forEach(b => b.addEventListener("click", () => { mode = b.dataset.m; render(); }));
+document.getElementById("gMinus").addEventListener("click", () => { if(guests > 1){ guests--; render(); } });
+document.getElementById("gPlus").addEventListener("click", () => { if(guests < 20){ guests++; render(); } });
+
+document.getElementById("copyBtn").addEventListener("click", () => {
+  const rows = Array.from(document.querySelectorAll(".shop-row:not(.checked)"));
+  const lines = [`🎄 Новогодний стол за 30 минут (на ${guests} чел.):`, ""];
+  rows.forEach(r => {
+    const name = r.querySelector(".shop-left span").textContent;
+    const qty = r.querySelector(".shop-qty").textContent;
+    lines.push(`- ${name}: ${qty}`);
+  });
+  navigator.clipboard.writeText(lines.join("\n")).then(() => {
+    const st = document.getElementById("copyStatus");
+    st.textContent = "✅ Список скопирован! Можно вставить в Telegram или Заметки";
+    setTimeout(() => st.textContent = "", 3200);
+  });
+});
+
+// Снежинки
+const snow = document.getElementById("snow");
+const glyphs = ["❄","❅","✦","•"];
+for(let i = 0; i < 24; i++){
+  const el = document.createElement("span");
+  el.className = "flake";
+  el.textContent = glyphs[i % glyphs.length];
+  el.style.left = Math.random() * 100 + "vw";
+  el.style.fontSize = (10 + Math.random() * 14) + "px";
+  el.style.animationDuration = (7 + Math.random() * 9) + "s";
+  el.style.animationDelay = (-Math.random() * 10) + "s";
+  snow.appendChild(el);
+}
+
+render();
+</script>
+</body>
+</html>
