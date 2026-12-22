@@ -152,6 +152,10 @@ body{
   box-shadow:0 4px 16px rgba(20,69,47,.04);
 }
 .dish-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.dish-photo{
+  width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#eef3ef;
+}
+.dish-photo img{width:100%;height:100%;object-fit:cover;display:block}
 .dish-badge{
   display:inline-flex;align-items:center;gap:5px;
   font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;
@@ -468,6 +472,7 @@ function render(){
   const wrap = document.getElementById("dishesWrap");
   wrap.innerHTML = visible.map(d => `
     <article class="dish">
+      <div class="dish-photo"><img src="img/${d.id}.jpg" alt="${d.title}" loading="lazy"></div>
       <div class="dish-top">
         <span class="dish-badge">${d.badge}</span>
         <span class="dish-time">⏱ ${d.time}</span>
