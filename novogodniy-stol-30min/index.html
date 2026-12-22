@@ -86,10 +86,24 @@ body{
   background:linear-gradient(135deg,var(--pine-dark) 0%,var(--pine) 60%,#1d5c40 100%);
   color:#fff;border-radius:24px;padding:28px 26px;
   box-shadow:0 16px 38px rgba(13,48,32,.22);
+  display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap;
+}
+.hero-main{flex:1;min-width:260px}
+.hero-right{
+  display:flex;flex-direction:column;align-items:center;gap:14px;flex-shrink:0;
 }
 .hero-decor{
-  position:absolute;right:18px;top:14px;display:flex;gap:10px;font-size:32px;
+  display:flex;gap:10px;font-size:32px;
   filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));
+}
+.hero-logo{
+  background:#fff;border-radius:18px;padding:10px 14px;
+  box-shadow:0 12px 28px rgba(0,0,0,.26);border:2px solid rgba(253,224,71,.65);
+}
+.hero-logo img{display:block;width:132px;height:auto}
+@media (max-width:680px){
+  .hero-right{flex-direction:row;width:100%;justify-content:space-between;align-items:center}
+  .hero-logo img{width:104px}
 }
 .ornament{display:inline-block;animation:swing 3.4s ease-in-out infinite;transform-origin:top center}
 .ornament:nth-child(2){animation-delay:.6s}
@@ -256,14 +270,21 @@ body{
   </header>
 
   <section class="hero">
-    <div class="hero-decor" aria-hidden="true">
-      <span class="ornament">🎄</span>
-      <span class="ornament">🪩</span>
-      <span class="ornament">🎁</span>
+    <div class="hero-main">
+      <div class="hero-tag">✨ Новогодний спасатель · без майонезных тазиков и кулинарии из магазина</div>
+      <h1>Новогодний стол за <span>30 минут</span> своими руками</h1>
+      <p>Никакой варки картошки по 2 часа и готовых салатов с витрины. Выбирай, сколько человек за столом - калькулятор сам пересчитает граммы и соберёт точный список покупок на 5 сытных блюд</p>
     </div>
-    <div class="hero-tag">✨ Новогодний спасатель · без майонезных тазиков и кулинарии из магазина</div>
-    <h1>Новогодний стол за <span>30 минут</span> своими руками</h1>
-    <p>Никакой варки картошки по 2 часа и готовых салатов с витрины. Выбирай, сколько человек за столом - калькулятор сам пересчитает граммы и соберёт точный список покупок на 5 сытных блюд</p>
+    <div class="hero-right">
+      <div class="hero-decor" aria-hidden="true">
+        <span class="ornament">🎄</span>
+        <span class="ornament">🪩</span>
+        <span class="ornament">🎁</span>
+      </div>
+      <div class="hero-logo">
+        <img src="img/logo.jpg" alt="Кафе Хуторок">
+      </div>
+    </div>
   </section>
 
   <section class="controls">
