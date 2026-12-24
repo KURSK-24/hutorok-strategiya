@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>15 Reels / VK Клипов · Кафе «Хуторок» (3 дня)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#faf7f2; --card:#fff; --ink:#1f1916; --muted:#6b5f58; --line:#e7dfd5; --accent:#7a121b; --gold:#d9b466; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:'Montserrat',system-ui,sans-serif; line-height:1.48; }
+.wrap { max-width:920px; margin:0 auto; padding:18px 14px 56px; display:flex; flex-direction:column; gap:16px; }
+.hero { background:#42080e; color:#fff8ee; border-radius:18px; padding:18px 20px; border:2px solid var(--gold); display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+.hero h1 { margin:0 0 4px; font-size:clamp(19px,4vw,24px); }
+.hero p { margin:0; color:#f1dcc0; font-size:13.5px; }
+.nav-btn { background:#f2cb74; color:#3a080e; font-weight:800; font-size:13px; padding:9px 14px; border-radius:10px; text-decoration:none; white-space:nowrap; }
+.cal-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; position:sticky; top:8px; z-index:20; background:var(--bg); padding:6px 0; }
+.cal-btn { font:inherit; border:1.5px solid var(--line); background:#fff; border-radius:14px; padding:10px 8px; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px; }
+.cal-num { font-size:18px; font-weight:800; }
+.cal-sub { font-size:12px; font-weight:700; color:var(--muted); }
+.cal-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+.cal-btn.active .cal-sub { color:#f5dec0; }
+.panel { display:none; flex-direction:column; gap:16px; }
+.panel.active { display:flex; }
+.day-title { font-size:18px; font-weight:800; color:var(--accent); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:12px; }
+.card-hd { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.pill { background:#f3ece1; color:var(--accent); font-size:13px; font-weight:800; padding:5px 12px; border-radius:999px; }
+.dl-btn, .copy-btn { font:inherit; font-size:13px; font-weight:700; border-radius:10px; padding:8px 14px; cursor:pointer; text-decoration:none; border:0; }
+.dl-btn { background:#f3ece1; color:var(--ink); border:1px solid var(--line); }
+.copy-btn { background:var(--accent); color:#fff; }
+.grid { display:grid; grid-template-columns:260px 1fr; gap:16px; align-items:start; }
+@media (max-width:680px) { .grid { grid-template-columns:1fr; } }
+video { width:100%; border-radius:12px; background:#111; max-height:460px; }
+.copy-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; }
+.hint { font-size:12px; font-weight:700; color:var(--muted); }
+pre { margin:0; white-space:pre-wrap; font-family:inherit; font-size:13.5px; background:#fbf9f6; border:1px solid var(--line); border-radius:12px; padding:14px; line-height:1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>15 Reels / VK Клипов · 5 блюд × 3 дня</h1>
+      <p>3-строчные интригующие заголовки, кино-цветокор, уникальные кадры + нейроописания до 1 200 зн. с рецептом.</p>
+    </div>
+    <a class="nav-btn" href="index.html">← Календарь постов</a>
+  </div>
+  <div class="cal-grid"><button class="cal-btn active" onclick="showDay('1', this)"><span class="cal-num">День 1</span><span class="cal-sub">25 декабря</span></button><button class="cal-btn " onclick="showDay('2', this)"><span class="cal-num">День 2</span><span class="cal-sub">26 декабря</span></button><button class="cal-btn " onclick="showDay('3', this)"><span class="cal-num">День 3</span><span class="cal-sub">27 декабря</span></button></div>
+  <div class="panel active" id="day-1"><div class="day-title">День 1 · 25 декабря</div>
+        <div class="card">
+          <div class="card-hd">
+            <span class="pill">Холодец рубленый</span>
+            <a class="dl-btn" href="reels_15/reel_01_holodec_1.mp4" download>⬇ Скачать MP4</a>
+          </div>
+          <div class="grid">
+            <video controls playsinline preload="metadata" src="reels_15/reel_01_holodec_1.mp4"></video>
+            <div class="txt-col">
+              <div class="copy-row">
+                <span class="hint">Нейроописание (870 зн.)</span>
+                <button class="copy-btn" onclick="copyPre('t_01_holodec_1', this)">Скопировать</button>
+              </div>
+              <pre id="t_01_holodec_1">Покупаете холодец в магазине перед Новым годом? Вот что там вместо мяса (проверь состав)
+
+Большинство лотков с витрины варят не на костях, а на воде с порошковым желатином, крахмалом и мелкими обрезками. Поэтому при комнатной температуре он быстро течёт, а вкус держат только специи и усилители
+
+Как проверить и сварить правильно дома:
+Берите говяжью голяшку и свиную рульку 1:1, заливайте холодной водой на 3 см выше мяса и томите на самом тихом огне 7-8 часов без кипения. Тогда коллаген сам застынет прозрачным стеклом, а мясо легко разберётся на крупные волокна
+
+А если времени на 8 часов у плиты нет - в кафе «Хуторок» (п. Винзили, ул. Интернациональная, 1/1) настоящий рубленый холодец без грамма желатина можно заказать готовым - 80 ₽ / 100 г
+
+Сохраняй, чтобы не потерять к празднику, и заглядывай в профиль - каждый день делимся простыми секретами домашней кухни</pre>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd">
+            <span class="pill">Шашлык из свиной шеи</span>
+            <a class="dl-btn" href="reels_15/reel_04_shashlyk_1.mp4" download>⬇ Скачать MP4</a>
+          </div>
+          <div class="grid">
+            <video controls playsinline preload="metadata" src="reels_15/reel_04_shashlyk_1.mp4"></video>
+            <div class="txt-col">
+              <div class="copy-row">
+                <span class="hint">Нейроописание (775 зн.)</span>
+                <button class="copy-btn" onclick="copyPre('t_04_shashlyk_1', this)">Скопировать</button>
+              </div>
+              <pre id="t_04_shashlyk_1">Настоящий шашлык 31 декабря прямо в квартире - бред или рабочий лайфхак?
+
+Секрет в правильном куске и резком жаре: если взять свиную шею с мраморными прослойками, нарезать кусками по 4 см и обжарить на раскалённой сухой сковороде-гриль по 2 минуты с каждой стороны, а потом довести 7 минут в духовке под фольгой - сок останется внутри
+
+Никакого уксуса: только тёртая луковица, соль, чёрный перец и ложка растительного масла за 1 час до жарки. Мясо получается мягким и без дыма на всю квартиру
+
+А если хочется настоящего шашлыка с углями без мороза и суеты - в кафе «Хуторок» (Винзили, ул. Интернациональная, 1/1) жарим сочную свиную шею с фирменным соусом и зеленью - 160 ₽ / 100 г
+
+Сохраняй рецепт, чтобы не потерять, и подписывайся - у нас каждый день вкусные идеи для дома</pre>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd">
+            <span class="pill">Мясной рулет с чесночком</span>
+            <a class="dl-btn" href="reels_15/reel_07_rulet_1.mp4" download>⬇ Скачать MP4</a>
+          </div>
+          <div class="grid">
+            <video controls playsinline preload="metadata" src="reels_15/reel_07_rulet_1.mp4"></video>
+            <div class="txt-col">
+              <div class="copy-row">
+                <span class="hint">Нейроописание (816 зн.)</span>
+                <button class="copy-btn" onclick="copyPre('t_07_rulet_1', this)">Скопировать</button>
+              </div>
+              <pre id="t_07_rulet_1">Вот что на самом деле лежит в дорогой нарезке к празднику (после этого вы её не купите)
+
+Если прочитать мелкий шрифт на вакуумной нарезке, на первом месте часто идёт не чистое мясо, а вода, соевый белок, каррагинан для удержания влаги и фиксатор окраски. Вы платите за вес воды и красивую упаковку
+
+Что приготовить на замену дома:
+Отбейте пласт свиной шеи или корейки, посолите, натрите давленым чесноком с чёрным перцем, выложите полоску карбоната, плотно сверните в рулет и запекайте в фольге при 180° около часа. В конце откройте фольгу на 10 минут для румяной корочки
+
+А готовый домашний мясной рулет из свинины с карбонатом и чесночком можно забрать в кафе «Хуторок» (Винзили, ул. Интернациональная, 1/1) - 500 ₽ / 200 г
+
+Сохраняй рецепт, чтобы не потерять, и заглядывай в профиль - тут без химии и сложных схем</pre>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd">
+            <span class="pill">Слоёные сюрпризы с жульеном</span>
+            <a class="dl-btn" href="reels_15/reel_10_zhulien_1.mp4" download>⬇ Скачать MP4</a>
+          </div>
+          <div class="grid">
+            <video controls playsinline preload="metadata" src="reels_15/reel_10_zhulien_1.mp4"></video>
+            <div class="txt-col">
+              <div class="copy-row">
+                <span class="hint">Нейроописание (786 зн.)</span>
+                <button class="copy-btn" onclick="copyPre('t_10_zhulien_1', this)">Скопировать</button>
+              </div>
+              <pre id="t_10_zhulien_1">Гости на пороге, а горячее ещё не готово? Вот что спасает хозяйку за 5 минут
+
+Пока основное блюдо только доходит в духовке, гостей нужно занять тёплой закуской на один укус, для которой не нужны ни вилки, ни тарелки. Идеально работает горячий грибной жульен, запечённый прямо внутри слоёного теста
+
+Как сделать быстро дома:
+Обжарьте шампиньоны с луком, добавьте 2 ст. л. жирных сливок (20%) и горсть тёртого сыра, остудите 5 минут. Выложите начинку на квадраты слоёного бездрожжевого теста, защипните конвертиком, смажьте желтком и пеките 15 минут при 200°
+
+А готовые хрустящие слоёные сюрпризы с жульеном всегда можно заказать в кафе «Хуторок» (Винзили, ул. Интернациональная, 1/1) - 160 ₽ / шт
+
+Сохраняй рецепт, чтобы не потерять, и подписывайся - здесь простые идеи на любой праздник</pre>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd">
+            <span class="pill">Курочка с сыром в беконе</span>
+            <a class="dl-btn" href="reels_15/reel_13_bekon_1.mp4" download>⬇ Скачать MP4</a>
+          </div>
+          <div class="grid">
+            <video controls playsinline preload="metadata" src="reels_15/reel_13_bekon_1.mp4"></video>
+            <div class="txt-col">
+              <div class="copy-row">
+                <span class="hint">Нейроописание (742 зн.)</span>
+                <button class="copy-btn" onclick="copyPre('t_13_bekon_1', this)">Скопировать</button>
+              </div>
+              <pre id="t_13_bekon_1">Надоел один и тот же оливье с бутербродами? Вот что сметают за столом первым
+
+Вместо очередного майонезного салата на стол просится тёплая, сочная закуска с контрастом вкусов: нежное куриное филе, тягучий расплавленный сыр внутри и подкопчённая хрустящая корочка бекона снаружи
+
+Как сделать, чтобы филе не пересохло:
+Отбейте куриную грудку через плёнку, положите внутрь брусочек полутвёрдого сыра (не плавленого!), плотно заверните в 1-2 полоски сырокопчёного бекона и запекайте 20 минут при 190°. Бекон запечатает весь сок внутри
+
+Готовую курочку с сыром в беконе (60 г) можно заказать на пробу или к празднику в кафе «Хуторок» (Винзили, ул. Интернациональная, 1/1) - 120 ₽ / шт
+
+Сохраняй рецепт, чтобы не потерять, и подписывайся на профиль</pre>
+            </div>
+          </div>
+        </div></div><div class="panel " id="day-2"><div class="day-title">День 2 · 26 декабря</div>
+        <div class="card">
+          <div class="card-hd">
+            <span class="pill">Холодец рубленый</span>
+            <a class="dl-btn" href="reels_15/reel_02_holodec_2.mp4" download>⬇ Скачать MP4</a>
+          </div>
+          <div class="grid">
+            <video controls playsinline preload="metadata" src="reels_15/reel_02_holodec_2.mp4"></video>
+            <div class="txt-col">
+              <div class="copy-row">
+                <span class="hint">Нейроописание (831 зн.)</span>
+                <button class="copy-btn" onclick="copyPre('t_02_holodec_2', this)">Скопировать</button>
+              </div>
+              <pre id="t_02_holodec_2">Умные хозяйки давно не варят холодец по 8 часов - вот что они делают вместо этого:
+
+Вместо бессонной ночи у кастрюли они либо используют точный расчёт на 2-3 суток вперёд, либо забирают готовый рубленый холодец с проверенной кухни, а свои силы оставляют на платье, причёску и отдых с семьёй
+
+Но если варите сами, вот главный секрет идеальной прозрачности:
+После первого закипания слейте первую воду, промойте мясо и залейте чистым кипятком. Соль, чёрный перец горошком и лаврушку кладите только за 40 минут до конца варки - иначе бульон потемнеет и даст горечь
+
+В кафе «Хуторок» (Винзили, ул. Интернациональная, 1/1) мы варим такой холодец из свинины и говядины на заказ - 80 ₽ / 100 г, на пробу к ужину или к новогоднему столу
+
+Сохраняй рецепт, чтобы не потерять, и подписывайся - здесь делимся рецептами, которые реально работают</pre>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd">
+            <span class="pill">Шашлык из свиной шеи</span>
+            <a class="dl-btn" href="reels_15/reel_05_shashlyk_2.mp4" download>⬇ Скачать MP4</a>
+          </div>
+          <div class="grid">
+            <video controls playsinline preload="metadata" src="reels_15/reel_05_shashlyk_2.mp4"></video>
+            <div class="txt-col">
+              <div class="copy-row">
+                <span class="hint">Нейроописание (748 зн.)</span>
+                <button class="copy-btn" onclick="copyPre('t_05_shashlyk_2', this)">Скопировать</button>
+              </div>
+              <pre id="t_05_shashlyk_2">Вот почему зимой нельзя брать маринованный шашлык в ведёрках из супермаркета
+
+В готовых ведёрках часто прячут залежалое мясо, залитое уксусом, жидким дымом и специями. При жарке такой шашлык даёт много воды, тушится вместо того, чтобы румяниться, и выходит жёстким как подошва
+
+Как выбрать и замариновать самим за 30 минут:
+Берите только свежую свиную шею (она сама держит сочность), перетрите много лука с солью до сока, добавьте щепотку кориандра и оставьте на час при комнатной температуре перед жаркой
+
+Или заказывайте свежий, уже готовый шашлык из свиной шеи с соусом и зеленью в кафе «Хуторок» (Винзили, ул. Интернациональная, 1/1) - 160 ₽ / 100 г
+
+Сохраняй эту памятку, чтобы не потерять, и заходи в профиль - делимся секретами вкусной кухни</pre>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd">
+            <span class="pill">Мясной рулет с чесночком</span>
+            <a class="dl-btn" href="reels_15/reel_08_rulet_2.mp4" download>⬇ Скачать MP4</a>
+          </div>
+          <div class="grid">
+            <video controls playsinline preload="metadata" src="reels_15/reel_08_rulet_2.mp4"></video>
+            <div class="txt-col">
+              <div class="copy-row">
+                <span class="hint">Нейроописание (734 зн.)</span>
+                <button class="copy-btn" onclick="copyPre('t_08_rulet_2', this)">Скопировать</button>
+              </div>
+              <pre id="t_08_rulet_2">Почему гости не трогают колбасу на столе - хотя денег ушло даже больше, чем на алко
+
+Колбасная нарезка давно перестала удивлять: она кажется сухой, солёной и одинаковой в каждом доме. Гости автоматически тянутся туда, где чувствуется настоящее запечённое мясо и домашний аромат
+
+Секрет идеальной мясной нарезки дома:
+Запечённый мясной рулет с чесноком и карбонатом нужно полностью остудить под лёгким прессом в холодильнике на пару часов. Тогда он режется тонкими, ровными ломтиками как в ресторане и не крошится под ножом
+
+В кафе «Хуторок» (Винзили, ул. Интернациональная, 1/1) наш мясной рулет с чесночком уже готов к нарезке на ваше блюдо - 500 ₽ / 200 г
+
+Сохраняй лайфхак с остужением, чтобы не потерять, и подписывайся на профиль</pre>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd">
+            <span class="pill">Слоёные сюрпризы с жульеном</span>
+            <a class="dl-btn" href="reels_15/reel_11_zhulien_2.mp4" download>⬇ Скачать MP4</a>
+          </div>
+          <div class="grid">
+            <video controls playsinline preload="metadata" src="reels_15/reel_11_zhulien_2.mp4"></video>
+            <div class="txt-col">
+              <div class="copy-row">
+                <span class="hint">Нейроописание (763 зн.)</span>
+                <button class="copy-btn" onclick="copyPre('t_11_zhulien_2', this)">Скопировать</button>
+              </div>
+              <pre id="t_11_zhulien_2">Почему на половине корпоративов люди уходят голодными, хотя стол буквально ломится от еды
+
+На столах часто много холодных салатов и лёгких канапе, а горячих сытных закусок в начале вечера не хватает. В итоге гости быстро пьянеют или весь вечер жуют хлеб в ожидании горячего
+
+Секрет сочной начинки для слоёного жульена:
+Чтобы жульен внутри теста не вытек и не стал водянистым, в конце жарки грибов с луком добавьте половину чайной ложки муки, перемешайте и только потом влейте сливки. Начинка станет густой и нежной
+
+В кафе «Хуторок» (Винзили, ул. Интернациональная, 1/1) наши слоёные сюрпризы с жульеном пекутся именно так - хрустящие снаружи и сливочные внутри, 160 ₽ / шт
+
+Сохраняй этот приём, чтобы не потерять, и заглядывай в профиль за проверенными рецептами</pre>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd">
+            <span class="pill">Курочка с сыром в беконе</span>
+            <a class="dl-btn" href="reels_15/reel_14_bekon_2.mp4" download>⬇ Скачать MP4</a>
+          </div>
+          <div class="grid">
+            <video controls playsinline preload="metadata" src="reels_15/reel_14_bekon_2.mp4"></video>
+            <div class="txt-col">
+              <div class="copy-row">
+                <span class="hint">Нейроописание (753 зн.)</span>
+                <button class="copy-btn" onclick="copyPre('t_14_bekon_2', this)">Скопировать</button>
+              </div>
+              <pre id="t_14_bekon_2">Что поставить на стол 31 декабря, чтобы дети не просили доставку пиццы в полночь?
+
+Дети редко сидят за взрослыми салатами и сложным горячим - им нужна понятная, вкусная и тёплая еда, которую удобно брать руками. Румяные рулетики из нежной курицы с тянущимся сыром в беконе заменяют им любой фастфуд
+
+Быстрый вариант дома:
+Нарежьте филе полосками, посолите чуть-чуть (бекон сам солёный!), вложите кусочек моцареллы или российского сыра, оберните беконом и закрепите зубочисткой перед запеканием. Взрослые тоже утащат половину с тарелки!
+
+А в кафе «Хуторок» (Винзили, ул. Интернациональная, 1/1) такую курочку с сыром в беконе уже готовят поштучно - 120 ₽ / шт (60 г)
+
+Сохраняй идею, чтобы не потерять к празднику, и заходи в профиль за простыми рецептами</pre>
+            </div>
+          </div>
+        </div></div><div class="panel " id="day-3"><div class="day-title">День 3 · 27 декабря</div>
+        <div class="card">
+          <div class="card-hd">
+            <span class="pill">Холодец рубленый</span>
+            <a class="dl-btn" href="reels_15/reel_03_holodec_3.mp4" download>⬇ Скачать MP4</a>
+          </div>
+          <div class="grid">
+            <video controls playsinline preload="metadata" src="reels_15/reel_03_holodec_3.mp4"></video>
+            <div class="txt-col">
+              <div class="copy-row">
+                <span class="hint">Нейроописание (756 зн.)</span>
+                <button class="copy-btn" onclick="copyPre('t_03_holodec_3', this)">Скопировать</button>
+              </div>
+              <pre id="t_03_holodec_3">Одна деталь в холодце, по которой сразу видно: его сварили из отходов
+
+Посмотрите на срез холодца: если вместо крупных мясных волокон вы видите однородную серую кашу и мутный слой жира сверху - мясо перекрутили на мясорубке, чтобы спрятать дешёвые жилки и хрящи
+
+Как сделать так, чтобы холодец выглядел дорого:
+Разбирайте тёплое мясо только руками, убирая все плёнки, а чеснок выдавливайте в уже чуть остывший бульон (при 60 градусах), а не в кипяток. Тогда аромат останется свежим, а срез будет плотным и аппетитным
+
+В кафе «Хуторок» (Винзили, ул. Интернациональная, 1/1) наш рубленый холодец разбирают руками из чистой говядины и свинины - 80 ₽ / 100 г
+
+Сохраняй эту подсказку, чтобы не потерять до праздника, и заглядывай в профиль за простыми рецептами</pre>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd">
+            <span class="pill">Шашлык из свиной шеи</span>
+            <a class="dl-btn" href="reels_15/reel_06_shashlyk_3.mp4" download>⬇ Скачать MP4</a>
+          </div>
+          <div class="grid">
+            <video controls playsinline preload="metadata" src="reels_15/reel_06_shashlyk_3.mp4"></video>
+            <div class="txt-col">
+              <div class="copy-row">
+                <span class="hint">Нейроописание (732 зн.)</span>
+                <button class="copy-btn" onclick="copyPre('t_06_shashlyk_3', this)">Скопировать</button>
+              </div>
+              <pre id="t_06_shashlyk_3">Шашлык 31 декабря вместо горячего из духовки - новая мода или лень хозяйки?
+
+Всё больше семей уходят от тяжёлого мяса под майонезом и выбирают шашлык, потому что он лёгкий, яркий и съедается даже ночью без тяжести в животе. Плюс он отлично сочетается со свежей зеленью и овощами
+
+Мини-рецепт соуса к такому шашлыку за 2 минуты:
+Смешайте 200 г густой томатной пасты или протёртых томатов, 2 зубчика чеснока, пучок свежей кинзы и укропа, пол-ложки сахара, соль и немного тёплой воды до нужной густоты
+
+В кафе «Хуторок» (Винзили, ул. Интернациональная, 1/1) сочный шашлык из свиной шеи уже подаётся с нашим фирменным соусом и зеленью - 160 ₽ / 100 г
+
+Сохраняй рецепт соуса, чтобы не потерять, и подписывайся на профиль за новыми идеями</pre>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd">
+            <span class="pill">Мясной рулет с чесночком</span>
+            <a class="dl-btn" href="reels_15/reel_09_rulet_3.mp4" download>⬇ Скачать MP4</a>
+          </div>
+          <div class="grid">
+            <video controls playsinline preload="metadata" src="reels_15/reel_09_rulet_3.mp4"></video>
+            <div class="txt-col">
+              <div class="copy-row">
+                <span class="hint">Нейроописание (778 зн.)</span>
+                <button class="copy-btn" onclick="copyPre('t_09_rulet_3', this)">Скопировать</button>
+              </div>
+              <pre id="t_09_rulet_3">Как накрыть богатый мясной стол на 6 человек дешевле, чем два похода в супермаркет
+
+Главная ошибка перед праздником - покупать пять видов мелких нарезок по чуть-чуть. Гораздо выгоднее и вкуснее сделать акцент на одном большом запечённом рулете и паре тёплых порционных закусок, которые реально насыщают
+
+Быстрый способ замариновать мясо для рулета за 15 минут:
+Смешайте 1 ст. л. зернистой горчицы, 2 зубчика запечённого или свежего чеснока, щепотку паприки и 1 ст. л. растительного масла - такая глазурь запечатывает сок внутри свинины
+
+А в кафе «Хуторок» (Винзили, ул. Интернациональная, 1/1) такой мясной рулет из свинины с карбонатом и чесночком уже ждёт вас готовым - 500 ₽ / 200 г
+
+Сохраняй маринад, чтобы не потерять, и подписывайся - в профиле ещё больше рабочих рецептов</pre>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd">
+            <span class="pill">Слоёные сюрпризы с жульеном</span>
+            <a class="dl-btn" href="reels_15/reel_12_zhulien_3.mp4" download>⬇ Скачать MP4</a>
+          </div>
+          <div class="grid">
+            <video controls playsinline preload="metadata" src="reels_15/reel_12_zhulien_3.mp4"></video>
+            <div class="txt-col">
+              <div class="copy-row">
+                <span class="hint">Нейроописание (767 зн.)</span>
+                <button class="copy-btn" onclick="copyPre('t_12_zhulien_3', this)">Скопировать</button>
+              </div>
+              <pre id="t_12_zhulien_3">Как удивить гостей на Новый год ресторанным блюдом, не помыв после него ни одной тарелки
+
+Классический жульен в кокотницах быстро остывает, а потом приходится оттирать пригоревший сыр от каждой формочки. Решение - запечь ту же сливочно-грибную начинку в хрустящем слоёном конверте, который едят прямо руками
+
+Маленькая хитрость для идеального хруста:
+Перед отправкой в духовку сделайте пару проколов вилкой в тесте или оставьте крошечное отверстие сверху для выхода пара - тогда слои поднимутся высоко и не размокнут от соуса
+
+А если не хочется возиться с тестом - в кафе «Хуторок» (Винзили, ул. Интернациональная, 1/1) можно заказать готовые слоёные сюрпризы с жульеном по 160 ₽ / шт
+
+Сохраняй, чтобы не потерять, и подписывайся - делимся секретами без лишней посуды</pre>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd">
+            <span class="pill">Курочка с сыром в беконе</span>
+            <a class="dl-btn" href="reels_15/reel_15_bekon_3.mp4" download>⬇ Скачать MP4</a>
+          </div>
+          <div class="grid">
+            <video controls playsinline preload="metadata" src="reels_15/reel_15_bekon_3.mp4"></video>
+            <div class="txt-col">
+              <div class="copy-row">
+                <span class="hint">Нейроописание (784 зн.)</span>
+                <button class="copy-btn" onclick="copyPre('t_15_bekon_3', this)">Скопировать</button>
+              </div>
+              <pre id="t_15_bekon_3">Зачем вы режете пять салатов, если в полночь гости всё равно охотятся только за ЭТИМ:
+
+К концу вечера тяжёлые салаты стоят нетронутыми, а гости ищут горячие порционные закуски на один-два укуса. Именно румяная курочка с сыром в беконе исчезает с блюда быстрее всего, потому что она сытная, нежная и её удобно есть под бокал
+
+Секрет, чтобы сыр не вытек на противень:
+Перед запеканием подержите скрученные рулетики в морозилке ровно 10 минут - курица и сыр слегка схватятся, а бекон при высокой температуре (200°) успеет схватиться корочкой раньше, чем расплавится начинка
+
+В кафе «Хуторок» (Винзили, ул. Интернациональная, 1/1) можно заказать готовую курочку в беконе - 120 ₽ / шт (60 г)
+
+Сохраняй лайфхак с морозилкой, чтобы не потерять, и подписывайся - здесь много кухонных секретов</pre>
+            </div>
+          </div>
+        </div></div>
+</div>
+<script>
+function showDay(id, btn) {
+  document.querySelectorAll('.cal-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('day-' + id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function copyPre(id, btn) {
+  navigator.clipboard.writeText(document.getElementById(id).innerText).then(() => {
+    const old = btn.innerText; btn.innerText = 'Скопировано!';
+    setTimeout(() => btn.innerText = old, 1600);
+  });
+}
+</script>
+</body>
+</html>
